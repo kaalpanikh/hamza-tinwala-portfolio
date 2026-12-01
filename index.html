@@ -556,8 +556,7 @@ const ROOMS = {
     theme: { floor: ['#23122a', '#28152f'], wall: '#6b2b7c', dark: '#341040', accent: '#ff4fd8' },
     objects: [
       { type: 'billboard', x: 2.5, y: 3, w: 3, h: 2, brand: 'MCCAIN', bg: '#c8102e', fg: '#ffd200', title: 'McCain', text: 'Ads for McCain, live in the Meta Ad Library.', links: [{ label: 'McCain ads', url: 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&is_targeted_country=false&media_type=all&search_type=page&sort_data%5Bmode%5D=total_impressions&sort_data%5Bdirection%5D=desc&view_all_page_id=272910416146030', note: 'Ad Library' }] },
-      { type: 'billboard', x: 14.5, y: 3, w: 3, h: 2, brand: 'KOTAK 811', bg: '#ed1c24', fg: '#ffffff', title: 'Kotak811', text: 'Ads for Kotak811, live in the Meta Ad Library.', links: [{ label: 'Kotak811 ads', url: 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&is_targeted_country=false&media_type=all&search_type=page&sort_data%5Bdirection%5D=desc&sort_data%5Bmode%5D=total_impressions&view_all_page_id=110082531452800', note: 'Ad Library' }] },
-      { type: 'arcade', action: 'end', x: 9, y: 6.5, w: 2, title: 'The End?', text: "Thanks for playing.\nEvery brief is a new episode. Let’s make the next one worth remembering.", links: [{ label: 'See all work in one list', action: 'index' }, { label: 'Play as another creative', action: 'select' }, { label: 'Watch the opening crawl again', action: 'replay' }] }
+      { type: 'billboard', x: 14.5, y: 3, w: 3, h: 2, brand: 'KOTAK 811', bg: '#ed1c24', fg: '#ffffff', title: 'Kotak811', text: 'Ads for Kotak811, live in the Meta Ad Library.', links: [{ label: 'Kotak811 ads', url: 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&is_targeted_country=false&media_type=all&search_type=page&sort_data%5Bdirection%5D=desc&sort_data%5Bmode%5D=total_impressions&view_all_page_id=110082531452800', note: 'Ad Library' }] }
     ] },
   r8: { n: 8, name: 'Pitches', sub: 'Pitches and strategy', plaque: 'PITCHES', gx: 2, gy: 2, doors: { n: 'r1' },
     theme: { floor: ['#132629', '#162c30'], wall: '#2f6b6b', dark: '#123236', accent: '#ffb35c' },
@@ -574,6 +573,8 @@ const ROOMS = {
       { type: 'plant', x: 18, y: 9 }, { type: 'plant', x: 1, y: 1 }, { type: 'plant', x: 18, y: 1 }
     ] }
 };
+/* the "The End?" arcade machine appears in the Welcome hub once every room has been found */
+const ARCADE = { type: 'arcade', action: 'end', x: 9, y: 8.5, w: 2, title: 'The End?', text: "Thanks for playing.\nEvery brief is a new episode. Let’s make the next one worth remembering.", links: [{ label: 'See all work in one list', action: 'index' }, { label: 'Play as another creative', action: 'select' }, { label: 'Watch the opening crawl again', action: 'replay' }] };
 const ROOM_ORDER = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'];
 const NROOMS = ROOM_ORDER.length;
 
@@ -960,6 +961,18 @@ const W = 320, H = 176, TS = 16, COLS = 20, ROWS = 11;
 const cv = $('#cv'), ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
 const G = { foes: [], foeT: 14, floats: [], shake: 0, flash: 0, swing: 0, foeTold: false, room: null, p: { x: 160, y: 140, dir: 'u', fx: 1, moving: false }, t: 0, keys: {}, trans: null, dlg: null, visited: new Set(), parts: [], running: false, near: null, stepT: 0, welcomed: false };
 
+function prepObj(o, r) {
+  o.w = o.w || 1; o.h = o.h || 1; o.px = o.x * TS; o.py = o.y * TS; o.pw = o.w * TS; o.ph = o.h * TS;
+  o.interactive = !!(o.text || o.links) && !o.deco; o.solid = !['rug'].includes(o.type);
+  o.bx = o.px + 2; o.by = o.py + (o.type === 'shelf' ? 0 : 5); o.bw = o.pw - 4; o.bh = o.ph - (o.type === 'shelf' ? 0 : 5);
+  if (o.type === 'billboard') { o.bx = o.px + 6; o.bw = o.pw - 12; o.by = o.py + 20; o.bh = 12; }
+  o.room = r;
+}
+function setArcade(on) {
+  const hub = ROOMS.r1, i = hub.objects.indexOf(ARCADE);
+  if (on && i < 0) { prepObj(ARCADE, hub); ARCADE.seen = false; ARCADE.fresh = true; hub.objects.push(ARCADE); }
+  if (!on && i >= 0) { hub.objects.splice(i, 1); ARCADE.fresh = false; ARCADE.appearT = 0; }
+}
 function buildRooms() {
   for (const id of ROOM_ORDER) {
     const r = ROOMS[id]; r.id = id;
@@ -973,13 +986,7 @@ function buildRooms() {
       return g;
     });
     r.torchX = (r.torches || [122, 194]).filter(tx => !r.dl.some(d => d.s === 'n' && tx + 4 > d.x0 - 2 && tx < d.x1 + 2));
-    r.objects.forEach(o => {
-      o.w = o.w || 1; o.h = o.h || 1; o.px = o.x * TS; o.py = o.y * TS; o.pw = o.w * TS; o.ph = o.h * TS;
-      o.interactive = !!(o.text || o.links) && !o.deco; o.solid = !['rug'].includes(o.type);
-      o.bx = o.px + 2; o.by = o.py + (o.type === 'shelf' ? 0 : 5); o.bw = o.pw - 4; o.bh = o.ph - (o.type === 'shelf' ? 0 : 5);
-      if (o.type === 'billboard') { o.bx = o.px + 6; o.bw = o.pw - 12; o.by = o.py + 20; o.bh = 12; }
-      o.room = r;
-    });
+    r.objects.forEach(o => prepObj(o, r));
     r.bg = renderBg(r);
   }
 }
@@ -1179,8 +1186,12 @@ function enterRoom(id, fromDir) {
   say(`${r.name}, room ${r.n} of ${NROOMS}. ${things.length} things to open: ${things.join(', ')}.`);
   if (first && G.visited.size > 1) {
     Snd.discover();
-    if (G.visited.size === NROOMS) { toast(`All ${NROOMS} rooms found. You have seen it all!`); celebrate(); }
+    if (G.visited.size === NROOMS) { setArcade(true); toast(`All ${NROOMS} rooms found! Something just appeared in the Welcome room.`); celebrate(); }
     else toast(`New room found: ${G.visited.size} of ${NROOMS}`);
+  }
+  if (id === 'r1' && ARCADE.fresh) {
+    ARCADE.fresh = false; ARCADE.appearT = reduced ? 0 : 1.2;
+    setTimeout(() => { if (G.room !== ROOMS.r1) return; Snd.discover(); poof(ARCADE.px + ARCADE.pw / 2, ARCADE.py + 4, ['#ff4fd8', '#ffd84a', '#6ff3ff', '#ffffff']); poof(ARCADE.px + ARCADE.pw / 2, ARCADE.py - 8, ['#ff4fd8', '#ffd84a', '#6ff3ff']); toast('A new arcade machine: The End?'); say('A new arcade machine appeared: The End?'); }, reduced ? 50 : 450);
   }
   drawMinimap();
 }
@@ -1219,7 +1230,7 @@ function startGame() {
   $('#hud-class').textContent = hero.short.toUpperCase();
   G.speed = hero.id === 'biker' ? 124 : 92; G.reach = hero.id === 'movie' ? 26 : 20;
   G.p = { x: 160, y: 150, dir: 'u', fx: 1, moving: false };
-  G.visited = new Set(); G.parts = []; G.trans = null; closeDlg(true); enterRoom('r1');
+  setArcade(false); G.visited = new Set(); G.parts = []; G.trans = null; closeDlg(true); enterRoom('r1');
   if (isTouch) { $('#pad').classList.remove('hidden'); $('#abtn').classList.remove('hidden'); }
   fit(); G.running = true;
   setTimeout(() => { if (!G.dlg) openDlg({ title: 'WELCOME TO MY PORTFOLIO', tag: 'Room 1', text: `Welcome, ${hero.short.toLowerCase()}.\nEight rooms. One portfolio. ${isTouch ? 'Use the pad to walk and tap A' : 'Walk with the arrow keys and press E'} beside anything that sparkles to open the work. Glowing arrows mark doors to rooms you haven’t found yet.\n\nStart with the lectern: who am I?`, welcome: true }); }, reduced ? 300 : 1100);
@@ -1358,6 +1369,7 @@ $('#btn-index').addEventListener('click', openIndex);
 /* ---- update ---- */
 function update(dt) {
   const p = G.p;
+  if (ARCADE.appearT > 0) ARCADE.appearT = Math.max(0, ARCADE.appearT - dt);
   G.shake = Math.max(0, G.shake - dt); G.flash = Math.max(0, G.flash - dt * 2.2); G.swing = Math.max(0, G.swing - dt);
   if (G.trans) {
     G.trans.t += dt / (reduced ? .12 : .5);
@@ -1426,7 +1438,7 @@ function drawRoom(r, ox, oy, withPlayer) {
     if (it.p) drawHero(ctx, hero.id, G.p.x, G.p.y, { t, moving: G.p.moving, dir: G.p.dir, fx: G.p.fx });
     else if (it.f) drawFoe(ctx, it.f, t);
     else {
-      const o = it.o; OBJ[o.type] && OBJ[o.type](ctx, o, t);
+      const o = it.o; if (o.appearT > 0 && Math.floor(o.appearT * 16) % 2) continue; OBJ[o.type] && OBJ[o.type](ctx, o, t);
       if (o.seen && o.interactive && o.type !== 'chest') { const x = Math.round(o.px + o.pw - 3), y = Math.round(o.py + o.ph - 7); R(ctx, x - 1, y - 1, 7, 6, '#06050c'); for (const [i, j] of [[0, 2], [1, 3], [2, 2], [3, 1], [4, 0]]) R(ctx, x + i, y + j, 1, 1, '#3ee08a'); }
     }
   }
