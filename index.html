@@ -896,7 +896,7 @@ function runCrawl() {
 function endIntro() {
   if (!intro.running) return; intro.running = false;
   intro.timers.forEach(clearTimeout); intro.timers = []; cancelAnimationFrame(intro.raf);
-  Snd.padStop(); Music.stop(1.2); $('#skip').classList.add('hidden'); $('#crawl-text').classList.remove('running');
+  Snd.padStop(); Music.stop(1.2); setTimeout(() => { if ($('#game').classList.contains('hidden')) Music.play('swing'); }, 1600); $('#skip').classList.add('hidden'); $('#crawl-text').classList.remove('running');
   $('#crawl-view').style.transition = 'opacity .4s'; $('#crawl-view').style.opacity = 0;
   const sel = $('#select'); sel.style.zIndex = 35; setMask(sel, 'linear-gradient(transparent,transparent)');
   showSelect();
@@ -1151,7 +1151,7 @@ function updateFoes(dt) {
     e.y = Math.max(26, Math.min(H - 18, e.y + dy / d * sp));
     if (e.a >= 1 && d < 10) {
       e.gone = true; G.flash = 1; G.shake = reduced ? 0 : .35; Snd.hit(); poof(p.x, p.y, ['#ff3b5c', '#ff7b88', '#ffffff']);
-      G.floats.push({ x: p.x, y: p.y - 30, s: 'OOF!', life: .9, c: '#ff7b88' }); say(`${e.label.toLowerCase()} caught you. No harm done.`);
+      G.floats.push({ x: p.x, y: p.y - 30, s: 'OOF!', life: .9, c: '#ff7b88' }); say(`${e.label === 'DEADLINE' ? 'A deadline' : e.label === 'RESTRICTIONS' ? 'Restrictions' : "Writer's block"} caught you. No harm done.`);
     }
     if (e.age > 22) { e.gone = true; poof(e.x, e.y, ['#8a86a0']); }
   }
@@ -1212,7 +1212,8 @@ $('#minimap').addEventListener('click', e => {
 });
 function startGame() {
   if (!G.built) { buildRooms(); G.built = true; }
-  setTimeout(() => { if (G.running) Music.play('swing'); }, reduced ? 200 : 1400);
+  G.foes = []; G.floats = []; G.foeT = 14; G.flash = 0; G.shake = 0; G.swing = 0;
+  Music.play('swing');
   const g = $('#game'); g.classList.remove('hidden');
   const hc = $('#hud-hero').getContext('2d'); hc.clearRect(0, 0, 32, 30); drawHero(hc, hero.id, 16, 26, { t: 0, dir: hero.id === 'biker' ? 'r' : 'd', fx: 1 });
   $('#hud-class').textContent = hero.short.toUpperCase();
@@ -1291,7 +1292,7 @@ function advanceDlg() { const d = G.dlg; if (!d) return; if (!d.done) finishText
 function doAction(a) {
   closeDlg(true);
   if (a === 'index') openIndex();
-  if (a === 'select') { Music.stop(); G.running = false; $('#game').classList.add('hidden'); hidePad(); showSelect(); }
+  if (a === 'select') { G.running = false; $('#game').classList.add('hidden'); hidePad(); showSelect(); }
   if (a === 'replay') { try { sessionStorage.setItem('ht-replay', '1'); } catch (e) {} location.hash = ''; location.reload(); }
 }
 function hidePad() { $('#pad').classList.add('hidden'); $('#abtn').classList.add('hidden'); }
