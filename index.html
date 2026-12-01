@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hamza Tinwala, Portfolio: The Rise of Creativity</title>
-<meta name="description" content="The playable portfolio of Hamza Tinwala: 4+ years, 25+ national and international brands, 5+ industries, specialized in BFSI writing. Pick a character and explore seven rooms of work.">
+<meta name="description" content="The playable portfolio of Hamza Tinwala: 4+ years, 25+ national and international brands, 5+ industries, specialized in BFSI writing. Pick a character and explore eight rooms of work.">
 <meta name="theme-color" content="#06050c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Portfolio Episode XIII: The Rise of Creativity">
-<meta property="og:description" content="The playable portfolio of Hamza Tinwala. Pick a character, explore seven rooms of work.">
+<meta property="og:description" content="The playable portfolio of Hamza Tinwala. Pick a character, explore eight rooms of work.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2306050c'/%3E%3Crect x='6' y='2' width='4' height='4' fill='%23f3eee2'/%3E%3Crect x='7' y='6' width='2' height='5' fill='%23f3eee2'/%3E%3Crect x='4' y='7' width='8' height='2' fill='%23ffd84a'/%3E%3Crect x='5' y='11' width='2' height='3' fill='%23f3eee2'/%3E%3Crect x='9' y='11' width='2' height='3' fill='%23f3eee2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,6 +152,8 @@ h1,h2{text-wrap:balance;overflow-wrap:break-word}
 .hud-btn:hover{border-color:var(--line-hi);color:var(--ink)}
 .hud-btn:active{transform:translateY(1px)}
 .hud-btn[aria-pressed=false]{color:var(--ink-4)}
+#btn-index{border-color:var(--gold);color:var(--gold)}
+#btn-index:hover{background:var(--control-hi);color:var(--ink)}
 #stage{position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:var(--s2)}
 #screen{position:relative}
 #cv{outline:none;display:block;image-rendering:pixelated;image-rendering:crisp-edges;width:100%;height:100%;cursor:default;box-shadow:0 0 0 4px var(--line),0 0 0 8px var(--panel),0 20px 60px var(--void)}
@@ -162,6 +164,13 @@ h1,h2{text-wrap:balance;overflow-wrap:break-word}
 #banner .t{font-size:clamp(11px,1.4vw,15px);color:var(--gold);white-space:normal;line-height:1.5}
 #toast{position:absolute;right:var(--s3);top:var(--s3);background:var(--scrim);border:2px solid var(--up);color:var(--up);font-size:11px;padding:var(--s3);opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.6;max-width:60%}
 #toast.on{opacity:1}
+/* phones play in portrait only, like a handheld */
+#rotate{display:none;position:fixed;inset:0;z-index:45;background:var(--void);flex-direction:column;align-items:center;justify-content:center;gap:var(--s5);padding:var(--s6);text-align:center}
+#rotate p{margin:0;font-size:13px;line-height:1.7;color:var(--ink)}
+#rotate .ph{width:30px;height:50px;border:3px solid var(--gold);border-radius:6px;box-shadow:inset 0 -6px 0 var(--control);animation:upright 2.4s var(--ease-out) 3}
+@keyframes upright{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+#rotate button{white-space:nowrap;font-family:var(--read);font-size:16px;font-weight:600;min-height:44px;padding:var(--s2) var(--s4);background:var(--control);border:2px solid var(--gold);color:var(--gold);cursor:pointer}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){#rotate{display:flex}}
 #screen.cam #toast{top:auto;bottom:var(--s2);left:var(--s2);right:var(--s2);max-width:none;text-align:center}
 #controls-hint{font-family:var(--body);font-size:20px;color:var(--ink-4);padding:0 var(--s3) var(--s3);text-align:center;display:flex;gap:var(--s5);flex-wrap:wrap;justify-content:center}
 #controls-hint kbd{font-family:var(--ui);font-size:11px;background:var(--control);border:1px solid var(--line-2);padding:2px var(--s1);color:var(--ink-2)}
@@ -200,8 +209,23 @@ h1,h2{text-wrap:balance;overflow-wrap:break-word}
 .ix h1{font-family:var(--crawl);font-weight:700;font-size:clamp(36px,5vw,52px);line-height:1.05;margin:0;color:var(--gold)}
 .ix-lede{font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--ink-2);max-width:62ch;margin:0 0 var(--s8)}
 .ix-lede strong{color:var(--ink);font-weight:600}
-.ix-room{border-top:2px solid var(--line);padding:var(--s6) 0;display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:var(--s6)}
-.ix-room h2{font-family:var(--crawl);font-weight:600;font-size:28px;line-height:1.1;margin:0;color:var(--ink)}
+.ix-room{border-top:2px solid var(--line);padding:var(--s8) 0}
+.ix-prof{display:flex;align-items:center;gap:var(--s4);margin-bottom:var(--s4)}
+.ix-av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--crawl);font-weight:700;font-size:24px;color:var(--gold);background:var(--panel-2);box-shadow:0 0 0 2px var(--void),0 0 0 4px var(--gold)}
+.ix-room .ix-meta{margin:var(--s1) 0 0;font-size:15px;color:var(--ink-4)}
+.ix-grid{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1)}
+.tile{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--panel-2);color:var(--ink);text-decoration:none}
+.ix-grid.wide .tile{aspect-ratio:4/3}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile img.left{object-position:left center}
+.tile:hover{outline:2px solid var(--gold);outline-offset:-2px}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:var(--s6) var(--s2) var(--s2);background:linear-gradient(transparent,var(--scrim));font-size:14px;font-weight:600;line-height:1.25}
+.tile .cap small{font-size:12px;font-weight:400;color:var(--ink-3)}
+.tile.txt{display:grid;place-items:center;background:var(--control);border:1px solid var(--line-2)}
+.tile.txt .brand{font-family:var(--crawl);font-weight:700;font-size:clamp(20px,3vw,30px);color:var(--gold);text-align:center;padding:0 var(--s2) var(--s6)}
+.tile:hover .cap{color:var(--gold)}
+.ix-room h2{font-family:var(--crawl);font-weight:600;font-size:30px;line-height:1.05;margin:0;color:var(--ink)}
 .ix-room h2 small{display:block;font-family:var(--read);font-weight:400;font-size:15px;color:var(--ink-4);margin-bottom:var(--s1)}
 .ix-room p{margin:0 0 var(--s3);color:var(--ink-2);font-size:17px;line-height:1.6;max-width:68ch}
 .ix-room p strong{color:var(--ink);font-weight:600}
@@ -230,13 +254,23 @@ h1,h2{text-wrap:balance;overflow-wrap:break-word}
   .roster{gap:var(--s2)}
   .card .nm{display:none}
   .panel .big{width:min(60%,200px)}
-  .ix-room{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
   .hud-name{display:none}
   .sel-hint{display:none}
 }
 @media (max-width:600px){
+  .ix-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+  .ix-grid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile .cap{font-size:12px;padding:var(--s4) var(--s1) var(--s1)}
+  .tile .cap small{display:none}
+  .ix-av{width:52px;height:52px;font-size:20px}
   #hud{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s2)}
-  .hud-btn .lbl{display:none}
+  .hud-btn:not(#btn-index) .lbl{display:none}
+  .hud-l{display:none}
+  #hud{grid-template-columns:minmax(0,1fr)!important;row-gap:var(--s1)}
+  .hud-r{grid-row:1}
+  #minimap{margin-right:auto}
+  #room-label{grid-row:2;display:flex;justify-content:center;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+  #room-label .rn{font-size:18px}
   #minimap{width:54px;height:36px}
   .stat{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--s1)}
   .stat .lbl{grid-column:1/-1}
@@ -263,7 +297,7 @@ h1,h2{text-wrap:balance;overflow-wrap:break-word}
   .panel .big{width:min(40%,120px);margin-bottom:var(--s1)}
   .panel .flav{font-size:18px;margin-bottom:var(--s2);min-height:0}
   .go-btn{margin-top:var(--s2);min-height:44px;padding:var(--s2)}
-  .hud-btn .lbl{display:none}
+  .hud-btn:not(#btn-index) .lbl{display:none}
   #hud{padding-block:var(--s1)}
   #pad{transform:scale(.85);transform-origin:left bottom}
   #abtn{width:68px;height:68px;bottom:var(--s5)}
@@ -277,6 +311,7 @@ h1,h2{text-wrap:balance;overflow-wrap:break-word}
   .stat{margin:var(--s2) 0}
 }
 @media (prefers-reduced-motion:reduce){
+  #rotate .ph{animation:none}
   .start-btn .ico,.card.on::after,.dlg-foot .more,.stat .pips i.x,#abtn.ready{animation:none}
   .card,#banner,#gate{transition:none}
 }
@@ -361,12 +396,12 @@ h1,h2{text-wrap:balance;overflow-wrap:break-word}
     <div class="hud-r">
       <canvas id="minimap" width="33" height="22" role="img" aria-label="Map of explored rooms" title="Map: click a room you have found to travel there"></canvas>
       <button class="hud-btn" id="btn-sound" aria-pressed="true" aria-label="Sound"><svg class="ico" aria-hidden="true"><use href="#i-snd"/></svg><span class="lbl">Sound</span></button>
-      <button class="hud-btn" id="btn-index"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="lbl">All work</span></button>
+      <button class="hud-btn" id="btn-index"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="lbl">List format</span></button>
     </div>
   </header>
   <div id="stage">
     <div id="screen">
-      <canvas id="cv" width="320" height="176" tabindex="-1" role="img" aria-label="Pixel dungeon. Use the arrow keys to walk and E to open the work; the All work button lists everything."></canvas>
+      <canvas id="cv" width="320" height="176" tabindex="-1" role="img" aria-label="Pixel dungeon. Use the arrow keys to walk and E to open the work; the List format button lists everything."></canvas>
       <div id="banner" aria-hidden="true"><div class="n"></div><div class="t"></div></div>
       <div id="toast" role="status"></div>
       <div id="dlg" class="hidden" role="dialog" aria-labelledby="dlg-title" tabindex="-1">
@@ -391,7 +426,7 @@ h1,h2{text-wrap:balance;overflow-wrap:break-word}
     </div>
     <p class="ix-lede"><strong>4+ years of experience</strong> writing for <strong>25+ national and international brands</strong> across <strong>5+ industries</strong>, specialized in <strong>BFSI writing</strong>. Every piece of work from the game, in one list.</p>
     <div class="ix-contact ix-links" id="ix-contact"><a href="mailto:hamzatinwala@gmail.com">Email hamzatinwala@gmail.com</a><a href="https://www.linkedin.com/in/hamza-tinwala/" target="_blank" rel="noopener noreferrer">Hamza on LinkedIn<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
-    <div id="ix-rooms"><section class="ix-room" aria-labelledby="ix-r2"><h2 id="ix-r2"><small>Room 2: Social media for BFSI</small>JM Financial Services</h2><div><p><strong>The brief:</strong> To advertise JM Financial Services’ diverse range of products and gain an audience for them on Instagram. I also spearheaded the campaign for the launch of their new app, BlinkTrade Pro, across their social channels.</p><div class="ix-group">The work</div><div class="ix-links"><a href="https://www.instagram.com/reel/CsjDblKJwjf/?stkn=MXIxNTIyZGJwdWQweA==" target="_blank" rel="noopener noreferrer">Reel 01<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/CuynlCXyXoS/?stkn=MTVvcDFpYnJiOXZ5Ng==" target="_blank" rel="noopener noreferrer">Post 02<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/Cu1TY0KM8IY/?stkn=cG1tbnhqZ2cyNzJy" target="_blank" rel="noopener noreferrer">Post 03<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/Cu3ocshMW-8/?img_index=5&amp;stkn=N3owdnZuankydXJn" target="_blank" rel="noopener noreferrer">Carousel 04<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/CvOln36SdT6/?img_index=6&amp;stkn=MTMzdTJxbmtrcjZucg==" target="_blank" rel="noopener noreferrer">Carousel 05<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/Cwh5kpMvwSy/?stkn=MXM3a2sybmdvZXR4bQ==" target="_blank" rel="noopener noreferrer">Reel 06<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/CxHpY72NPjS/?stkn=dmoxbnI4cDhsdnV0" target="_blank" rel="noopener noreferrer">Post 07<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/CysVk9wqoc2/?stkn=MWVodGJ3c2lndXdvdg==" target="_blank" rel="noopener noreferrer">Reel 08<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C0opMTXSxer/?stkn=NHo4and2OWMyazBj" target="_blank" rel="noopener noreferrer">Reel 09<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C04MAr9Cf1I/?stkn=MWZ6ZGhyY2gzb283MQ==" target="_blank" rel="noopener noreferrer">Reel 10<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C1ZiWFqMtdD/?stkn=dnVrMGhhNW1hZXNv" target="_blank" rel="noopener noreferrer">Reel 11<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C1Q8s35M2S_/?stkn=MTVqNzBraHl2eGI0Mg==" target="_blank" rel="noopener noreferrer">Reel 12<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C1god_wiA4S/?stkn=MTF0Nmt2ajM5YXJycw==" target="_blank" rel="noopener noreferrer">Reel 13<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C2HyA4ALi2R/?stkn=MXV5c2s5aTBhZjc1YQ==" target="_blank" rel="noopener noreferrer">Reel 14<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/C2wpfgLCulf/?img_index=2&amp;stkn=MTJsOGI4YzJmYjdycw==" target="_blank" rel="noopener noreferrer">Carousel 15<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/C3UTmSMiOwq/?stkn=MzFibWNmemhxaXF5" target="_blank" rel="noopener noreferrer">Post 16<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C3uZuhWsgZc/?stkn=dm4xdTJuaHl2Nng2" target="_blank" rel="noopener noreferrer">Reel 17<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C4xukmRuAdk/?stkn=M2sxMTduODdyaTQ1" target="_blank" rel="noopener noreferrer">Reel 18<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://youtu.be/gabIlLll4hU?si=ZDfBhqhC-gjbdGUZ" target="_blank" rel="noopener noreferrer">YouTube film 19<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a></div><p class="ix-where">Where it ran: <a href="https://www.instagram.com/jmfinancialserviceslimited/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.youtube.com/@jmfinancialservicesltd" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.linkedin.com/company/jm-financial-services-ltd/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.facebook.com/JMFinancialServicesLimited" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://x.com/JMFSLtd" target="_blank" rel="noopener noreferrer">X (Twitter)<span class="sr-only"> (opens in a new tab)</span></a></p></div></section><section class="ix-room" aria-labelledby="ix-r3"><h2 id="ix-r3"><small>Room 3: LinkedIn for film and TV</small>Vitrina</h2><div><p><strong>The brief:</strong> To create and grow the Vitrina LinkedIn account, positioning them as a leading authority in the world of films, television and entertainment sourcing. To promote their services and explain the Vitrina Business Network in easy-to-understand terms to clients.</p><div class="ix-group">The work</div><div class="ix-links"><a href="https://www.linkedin.com/posts/content-newsletter-ugcPost-7171883257964310528-HErp/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7171883473413042176&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=social_share_send&amp;utm_medium=android_app&amp;rcm=ACoAADMWFmgBRjrjVlODp2EV-PM75u7OoJVyRaE&amp;utm_campaign=whatsapp" target="_blank" rel="noopener noreferrer">Content Newsletter<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/posts/whitepaper-snippet-6-ugcPost-7183417646673977344-WFjO/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7183417648091721729&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=social_share_send&amp;utm_medium=android_app&amp;rcm=ACoAADMWFmgBRjrjVlODp2EV-PM75u7OoJVyRaE&amp;utm_campaign=whatsapp" target="_blank" rel="noopener noreferrer">Whitepaper Snippet #6<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/posts/how-to-get-featured-on-vitrina-ugcPost-7189580568299237377-KN6M/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7189669587402047489&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=social_share_send&amp;utm_medium=android_app&amp;rcm=ACoAADMWFmgBRjrjVlODp2EV-PM75u7OoJVyRaE&amp;utm_campaign=whatsapp" target="_blank" rel="noopener noreferrer">How to get featured on Vitrina<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/posts/opportunity-posts-ugcPost-7190669639033450496-u5QM/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7190669639822069760&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=social_share_send&amp;utm_medium=android_app&amp;rcm=ACoAADMWFmgBRjrjVlODp2EV-PM75u7OoJVyRaE&amp;utm_campaign=whatsapp" target="_blank" rel="noopener noreferrer">Opportunity Posts<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a></div><p class="ix-where">Where it ran: <a href="https://www.linkedin.com/company/vitrina-ai/" target="_blank" rel="noopener noreferrer">Vitrina on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p></div></section><section class="ix-room" aria-labelledby="ix-r4"><h2 id="ix-r4"><small>Room 4: Thought leadership</small>Sachin Parikh</h2><div><p><strong>The brief:</strong> To grow Sachin Parikh’s socials, positioning him as a voice of trust and a thought leader in the space of parenting, founding a company, health and wellness.</p><div class="ix-group">The work</div><div class="ix-links"><a href="https://lnkd.in/p/dpGhQeyQ" target="_blank" rel="noopener noreferrer">LinkedIn post 1<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://lnkd.in/p/daxaK7du" target="_blank" rel="noopener noreferrer">LinkedIn post 2<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://lnkd.in/p/dGva4948" target="_blank" rel="noopener noreferrer">LinkedIn post 3<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/C2uZW-hSf46/?stkn=MTRvYjRhN2ZqZ2dyMg==" target="_blank" rel="noopener noreferrer">Instagram post 1<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/C1wkWXTyOM7/?stkn=MXhwenFzMGQxY3V1Mg==" target="_blank" rel="noopener noreferrer">Instagram post 2<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/reel/C0wUjwysYlK/?stkn=cHFtbGZ3dGNrN2lu" target="_blank" rel="noopener noreferrer">Instagram reel<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a></div><p class="ix-where">Where it ran: <a href="https://www.linkedin.com/in/sachin-parikh-8621389/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.instagram.com/sachinjparikh?avpt=MWU2NjlhdWl2MjR1Mw==" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></p></div></section><section class="ix-room" aria-labelledby="ix-r5"><h2 id="ix-r5"><small>Room 5: Product launches</small>Launches</h2><div><div class="ix-group">The work</div><div class="ix-links"><a href="https://www.samsung.com/my/smartphones/galaxy-s25-ultra/?srsltid=AfmBOooG1080ACzgExU_R0FYRlKVEXdqS7v01gSR_98K9uZ2BcdhTJF3" target="_blank" rel="noopener noreferrer">Samsung Galaxy S25 series<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/p/CyPzGG2qDk_/?stkn=MThnMHJicXdwemQ5bQ==" target="_blank" rel="noopener noreferrer">BlinkTrade Pro<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://web.archive.org/web/20240915024225/https://www.footlocker.id/main-since-day-one" target="_blank" rel="noopener noreferrer">Foot Locker: Since Day One<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a></div></div></section><section class="ix-room" aria-labelledby="ix-r6"><h2 id="ix-r6"><small>Room 6: Web &amp; blog copy</small>Content Writing</h2><div><div class="ix-group">The work</div><div class="ix-links"><a href="https://pedigree.com.ph/" target="_blank" rel="noopener noreferrer">Pedigree<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.cesar.com.ph/" target="_blank" rel="noopener noreferrer">Cesar<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.palmjumeirahmall.ae/en/media/blogs" target="_blank" rel="noopener noreferrer">DHAM: Palm Jumeirah Mall<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a></div></div></section><section class="ix-room" aria-labelledby="ix-r7"><h2 id="ix-r7"><small>Room 7: Paid campaigns</small>Advertising</h2><div><div class="ix-group">The work</div><div class="ix-links"><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=IN&amp;is_targeted_country=false&amp;media_type=all&amp;search_type=page&amp;sort_data%5Bmode%5D=total_impressions&amp;sort_data%5Bdirection%5D=desc&amp;view_all_page_id=272910416146030" target="_blank" rel="noopener noreferrer">McCain<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=IN&amp;is_targeted_country=false&amp;media_type=all&amp;search_type=page&amp;sort_data%5Bdirection%5D=desc&amp;sort_data%5Bmode%5D=total_impressions&amp;view_all_page_id=110082531452800" target="_blank" rel="noopener noreferrer">Kotak811<svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg><span class="sr-only"> (opens in a new tab)</span></a></div></div></section></div>
+    <div id="ix-rooms"><section class="ix-room" aria-labelledby="ix-r2"><header class="ix-prof"><span class="ix-av" aria-hidden="true">JM</span><div><h2 id="ix-r2">JM Financial Services</h2><p class="ix-meta">Social media for BFSI · 19 pieces</p></div></header><p class="ix-bio"><strong>The brief:</strong> To advertise JM Financial Services’ diverse range of products and gain an audience for them on Instagram. I also spearheaded the campaign for the launch of their new app, BlinkTrade Pro, across their social channels.</p><p class="ix-where">Where it ran: <a href="https://www.instagram.com/jmfinancialservicesltd/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.youtube.com/@jmfinancialservicesltd" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.linkedin.com/company/jm-financial-services-ltd/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.facebook.com/JMFinancialServicesLimited" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://x.com/JMFSLtd" target="_blank" rel="noopener noreferrer">X (Twitter)<span class="sr-only"> (opens in a new tab)</span></a></p><ul class="ix-grid"><li><a class="tile" href="https://www.instagram.com/reel/CsjDblKJwjf/?stkn=MXIxNTIyZGJwdWQweA==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-CsjDblKJwjf.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 01<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/CuynlCXyXoS/?stkn=MTVvcDFpYnJiOXZ5Ng==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-CuynlCXyXoS.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Post 02<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/Cu1TY0KM8IY/?stkn=cG1tbnhqZ2cyNzJy" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-Cu1TY0KM8IY.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Post 03<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/Cu3ocshMW-8/?img_index=5&amp;stkn=N3owdnZuankydXJn" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-Cu3ocshMW-8.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Carousel 04<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/CvOln36SdT6/?img_index=6&amp;stkn=MTMzdTJxbmtrcjZucg==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-CvOln36SdT6.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Carousel 05<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/Cwh5kpMvwSy/?stkn=MXM3a2sybmdvZXR4bQ==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-Cwh5kpMvwSy.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 06<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/CxHpY72NPjS/?stkn=dmoxbnI4cDhsdnV0" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-CxHpY72NPjS.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Post 07<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/CysVk9wqoc2/?stkn=MWVodGJ3c2lndXdvdg==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-CysVk9wqoc2.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 08<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C0opMTXSxer/?stkn=NHo4and2OWMyazBj" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C0opMTXSxer.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 09<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C04MAr9Cf1I/?stkn=MWZ6ZGhyY2gzb283MQ==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C04MAr9Cf1I.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 10<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C1ZiWFqMtdD/?stkn=dnVrMGhhNW1hZXNv" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C1ZiWFqMtdD.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 11<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C1Q8s35M2S_/?stkn=MTVqNzBraHl2eGI0Mg==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C1Q8s35M2S_.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 12<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C1god_wiA4S/?stkn=MTF0Nmt2ajM5YXJycw==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C1god_wiA4S.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 13<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C2HyA4ALi2R/?stkn=MXV5c2s5aTBhZjc1YQ==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C2HyA4ALi2R.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 14<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/C2wpfgLCulf/?img_index=2&amp;stkn=MTJsOGI4YzJmYjdycw==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C2wpfgLCulf.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Carousel 15<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/C3UTmSMiOwq/?stkn=MzFibWNmemhxaXF5" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C3UTmSMiOwq.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Post 16<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C3uZuhWsgZc/?stkn=dm4xdTJuaHl2Nng2" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C3uZuhWsgZc.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 17<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C4xukmRuAdk/?stkn=M2sxMTduODdyaTQ1" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C4xukmRuAdk.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Reel 18<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://youtu.be/gabIlLll4hU?si=ZDfBhqhC-gjbdGUZ" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/yt-gabIlLll4hU.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">YouTube film 19<small>YouTube</small></span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section><section class="ix-room" aria-labelledby="ix-r3"><header class="ix-prof"><span class="ix-av" aria-hidden="true">V</span><div><h2 id="ix-r3">Vitrina</h2><p class="ix-meta">LinkedIn for film and TV · 4 pieces</p></div></header><p class="ix-bio"><strong>The brief:</strong> To create and grow the Vitrina LinkedIn account, positioning them as a leading authority in the world of films, television and entertainment sourcing. To promote their services and explain the Vitrina Business Network in easy-to-understand terms to clients.</p><p class="ix-where">Where it ran: <a href="https://www.linkedin.com/company/vitrina-ai/" target="_blank" rel="noopener noreferrer">Vitrina on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p><ul class="ix-grid"><li><a class="tile" href="https://www.linkedin.com/posts/content-newsletter-ugcPost-7171883257964310528-HErp/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7171883473413042176&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=social_share_send&amp;utm_medium=android_app&amp;rcm=ACoAADMWFmgBRjrjVlODp2EV-PM75u7OoJVyRaE&amp;utm_campaign=whatsapp" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/li-vit-news.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Content Newsletter<small>LinkedIn</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.linkedin.com/posts/whitepaper-snippet-6-ugcPost-7183417646673977344-WFjO/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7183417648091721729&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=social_share_send&amp;utm_medium=android_app&amp;rcm=ACoAADMWFmgBRjrjVlODp2EV-PM75u7OoJVyRaE&amp;utm_campaign=whatsapp" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/li-vit-white.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Whitepaper Snippet #6<small>LinkedIn</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.linkedin.com/posts/how-to-get-featured-on-vitrina-ugcPost-7189580568299237377-KN6M/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7189669587402047489&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=social_share_send&amp;utm_medium=android_app&amp;rcm=ACoAADMWFmgBRjrjVlODp2EV-PM75u7OoJVyRaE&amp;utm_campaign=whatsapp" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/li-vit-feat.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">How to get featured on Vitrina<small>LinkedIn</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.linkedin.com/posts/opportunity-posts-ugcPost-7190669639033450496-u5QM/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7190669639822069760&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=social_share_send&amp;utm_medium=android_app&amp;rcm=ACoAADMWFmgBRjrjVlODp2EV-PM75u7OoJVyRaE&amp;utm_campaign=whatsapp" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/li-vit-opp.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Opportunity Posts<small>LinkedIn</small></span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section><section class="ix-room" aria-labelledby="ix-r4"><header class="ix-prof"><span class="ix-av" aria-hidden="true">SP</span><div><h2 id="ix-r4">Sachin Parikh</h2><p class="ix-meta">Thought leadership · 6 pieces</p></div></header><p class="ix-bio"><strong>The brief:</strong> To grow Sachin Parikh’s socials, positioning him as a voice of trust and a thought leader in the space of parenting, founding a company, health and wellness.</p><p class="ix-where">Where it ran: <a href="https://www.linkedin.com/in/sachin-parikh-8621389/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.instagram.com/sachinjparikh?avpt=MWU2NjlhdWl2MjR1Mw==" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></p><ul class="ix-grid"><li><a class="tile" href="https://lnkd.in/p/dpGhQeyQ" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/li-sp1.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">LinkedIn post 1<small>LinkedIn</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://lnkd.in/p/daxaK7du" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/li-sp2.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">LinkedIn post 2<small>LinkedIn</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://lnkd.in/p/dGva4948" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/li-sp3.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">LinkedIn post 3<small>LinkedIn</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/C2uZW-hSf46/?stkn=MTRvYjRhN2ZqZ2dyMg==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C2uZW-hSf46.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Instagram post 1<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/C1wkWXTyOM7/?stkn=MXhwenFzMGQxY3V1Mg==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C1wkWXTyOM7.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Instagram post 2<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/reel/C0wUjwysYlK/?stkn=cHFtbGZ3dGNrN2lu" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-C0wUjwysYlK.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Instagram reel<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section><section class="ix-room" aria-labelledby="ix-r5"><header class="ix-prof"><span class="ix-av" aria-hidden="true">L</span><div><h2 id="ix-r5">Launches</h2><p class="ix-meta">Product launches · 3 pieces</p></div></header><ul class="ix-grid wide"><li><a class="tile" href="https://www.samsung.com/my/smartphones/galaxy-s25-ultra/?srsltid=AfmBOooG1080ACzgExU_R0FYRlKVEXdqS7v01gSR_98K9uZ2BcdhTJF3" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/web-samsung.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Samsung Galaxy S25 series<small>Samsung</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.instagram.com/p/CyPzGG2qDk_/?stkn=MThnMHJicXdwemQ5bQ==" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/ig-CyPzGG2qDk_.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">BlinkTrade Pro<small>Instagram</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile txt" href="https://web.archive.org/web/20240915024225/https://www.footlocker.id/main-since-day-one" target="_blank" rel="noopener noreferrer"><span class="brand" aria-hidden="true">Foot Locker: Since Day One</span><span class="cap">Foot Locker: Since Day One<small>Archived page</small></span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section><section class="ix-room" aria-labelledby="ix-r6"><header class="ix-prof"><span class="ix-av" aria-hidden="true">CW</span><div><h2 id="ix-r6">Content Writing</h2><p class="ix-meta">Web &amp; blog copy · 3 pieces</p></div></header><ul class="ix-grid wide"><li><a class="tile" href="https://pedigree.com.ph/" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/web-pedigree.jpg" alt="" loading="lazy" decoding="async" width="320" height="320" class="left"><span class="cap">Pedigree<small>Website</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.cesar.com.ph/" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/web-cesar.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Cesar<small>Website</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://www.palmjumeirahmall.ae/en/media/blogs" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/web-dham.jpg" alt="" loading="lazy" decoding="async" width="320" height="320" class="left"><span class="cap">DHAM: Palm Jumeirah Mall<small>Blog</small></span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section><section class="ix-room" aria-labelledby="ix-r7"><header class="ix-prof"><span class="ix-av" aria-hidden="true">A</span><div><h2 id="ix-r7">Advertising</h2><p class="ix-meta">Paid campaigns · 2 pieces</p></div></header><ul class="ix-grid wide"><li><a class="tile txt" href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=IN&amp;is_targeted_country=false&amp;media_type=all&amp;search_type=page&amp;sort_data%5Bmode%5D=total_impressions&amp;sort_data%5Bdirection%5D=desc&amp;view_all_page_id=272910416146030" target="_blank" rel="noopener noreferrer"><span class="brand" aria-hidden="true">MCCAIN</span><span class="cap">McCain<small>Ad Library</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile txt" href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=IN&amp;is_targeted_country=false&amp;media_type=all&amp;search_type=page&amp;sort_data%5Bdirection%5D=desc&amp;sort_data%5Bmode%5D=total_impressions&amp;view_all_page_id=110082531452800" target="_blank" rel="noopener noreferrer"><span class="brand" aria-hidden="true">KOTAK 811</span><span class="cap">Kotak811<small>Ad Library</small></span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section><section class="ix-room" aria-labelledby="ix-r8"><header class="ix-prof"><span class="ix-av" aria-hidden="true">P</span><div><h2 id="ix-r8">Pitches</h2><p class="ix-meta">Pitches and strategy · 7 pieces</p></div></header><ul class="ix-grid wide"><li><a class="tile" href="https://drive.google.com/file/d/1dI9_l90cFnEF50r0HZQn0Yya-ntYqX88/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/drive-1dI9_l90cFnEF50r0HZQn0Yya-ntYqX88.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Activation strategy for app downloads<small>Google Drive</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://drive.google.com/file/d/1Q57kORtgjlWX8xuxCHyYES-9sgrDiXtA/view?usp=sharing" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/drive-1Q57kORtgjlWX8xuxCHyYES-9sgrDiXtA.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Martech and performance strategy<small>Google Drive</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://drive.google.com/file/d/1AgL_aJlkJTw2iiD3e0KwOsdP-pCEHN30/view?usp=sharing" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/drive-1AgL_aJlkJTw2iiD3e0KwOsdP-pCEHN30.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Initial pitch and social media<small>Google Drive</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://drive.google.com/file/d/1GgfB_euaMx8VBlaoZNOKKfrd1odTbtW3/view?usp=sharing" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/drive-1GgfB_euaMx8VBlaoZNOKKfrd1odTbtW3.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Organo<small>Google Drive</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://drive.google.com/file/d/1ruh4J-NP_IzfB8b9DBPSNMAbHqEGct_U/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/drive-1ruh4J-NP_IzfB8b9DBPSNMAbHqEGct_U.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Puma<small>Google Drive</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://drive.google.com/file/d/1Re6S54V5F-0-gaD0MUY3PYuN_blgMKtd/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/drive-1Re6S54V5F-0-gaD0MUY3PYuN_blgMKtd.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">The Mom Store<small>Google Drive</small></span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="tile" href="https://drive.google.com/file/d/15JTZpVr2eb7B3s0NGDXHULSbxUiyECMQ/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><img src="assets/thumbs/drive-15JTZpVr2eb7B3s0NGDXHULSbxUiyECMQ.jpg" alt="" loading="lazy" decoding="async" width="320" height="320"><span class="cap">Yogabar<small>Google Drive</small></span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section></div>
     <div class="ix-foot">
       <button class="primary" id="ix-play">Play the portfolio</button>
     </div>
@@ -449,30 +484,32 @@ const BRIEF = {
 
 /* rooms: grid position, doors, theme, objects (tile coords on a 20x11 grid) */
 const ROOMS = {
-  r1: { n: 1, name: 'Welcome', sub: 'Who am I?', plaque: 'WELCOME', gx: 1, gy: 1, doors: { n: 'r4', e: 'r2', w: 'r6' },
+  r1: { n: 1, name: 'Welcome', sub: 'Who am I?', plaque: 'WELCOME', plaqueX: 186, torches: [112, 288], labels: true, gx: 1, gy: 1,
+    /* the hub: every corridor starts here */
+    doorList: [{ s: 'n', c: 3, to: 'r2' }, { s: 'n', c: 9, to: 'r3' }, { s: 'n', c: 15, to: 'r4' }, { s: 'e', to: 'r5' }, { s: 'w', to: 'r6' }, { s: 's', c: 5, to: 'r7' }, { s: 's', c: 13, to: 'r8' }],
     theme: { floor: ['#2b2342', '#30284a'], wall: '#4d4175', dark: '#241d3d', accent: '#ffd36b' },
-    rug: [6, 3, 8, 5],
+    rug: [6, 4, 8, 4],
     objects: [
-      { type: 'lectern', contact: true, x: 9.5, y: 3, title: 'Who am I?', text: "I’m Hamza Tinwala.\nWords, concepts, scripts and strategies, written for 25+ national & international brands across 5+ industries over 4+ years.\nSpecialized in BFSI writing.\n\nExplore the rooms. Anything that sparkles holds work." },
-      { type: 'stat', x: 3, y: 6, label: '4+', title: '4+ years', text: '4+ years of experience.\nLong enough to know that the first idea is rarely the last one.' },
-      { type: 'stat', x: 6.5, y: 7.5, label: '25+', title: '25+ brands', text: '25+ national & international brands.\nBanks, brokers, food, pet care, tech, retail and more.' },
-      { type: 'stat', x: 12.5, y: 7.5, label: '5+', title: '5+ industries', text: '5+ industries.\nDifferent audiences, different tones, one standard: make it worth remembering.' },
-      { type: 'stat', x: 16, y: 6, label: 'BFSI', title: 'BFSI specialist', text: 'Specialized in BFSI writing.\nBanking, financial services and insurance: making the complicated feel simple, and the simple feel trustworthy.' },
+      { type: 'lectern', contact: true, x: 9.5, y: 5, title: 'Who am I?', text: "I’m Hamza Tinwala.\nWords, concepts, scripts and strategies, written for 25+ national & international brands across 5+ industries over 4+ years.\nSpecialized in BFSI writing.\n\nExplore the rooms. Anything that sparkles holds work." },
+      { type: 'stat', x: 2.5, y: 7, label: '4+', title: '4+ years', text: '4+ years of experience.\nLong enough to know that the first idea is rarely the last one.' },
+      { type: 'stat', x: 7.5, y: 7.5, label: '25+', title: '25+ brands', text: '25+ national & international brands.\nBanks, brokers, food, pet care, tech, retail and more.' },
+      { type: 'stat', x: 11.5, y: 7.5, label: '5+', title: '5+ industries', text: '5+ industries.\nDifferent audiences, different tones, one standard: make it worth remembering.' },
+      { type: 'stat', x: 16.5, y: 7, label: 'BFSI', title: 'BFSI specialist', text: 'Specialized in BFSI writing.\nBanking, financial services and insurance: making the complicated feel simple, and the simple feel trustworthy.' },
       { type: 'plant', x: 1, y: 1 }, { type: 'plant', x: 18, y: 1 }, { type: 'plant', x: 1, y: 9 }, { type: 'plant', x: 18, y: 9 }
     ] },
-  r2: { n: 2, name: 'JM Financial Services', sub: 'Social media for BFSI', plaque: 'JM FINANCIAL', gx: 2, gy: 1, doors: { w: 'r1', n: 'r3' },
+  r2: { n: 2, name: 'JM Financial Services', sub: 'Social media for BFSI', plaque: 'JM FINANCIAL', gx: 0, gy: 0, doors: { s: 'r1' },
     theme: { floor: ['#122437', '#152a40'], wall: '#26557a', dark: '#0f273b', accent: '#e8c46a' },
     objects: [
       { type: 'lectern', x: 4, y: 3, title: 'The brief', text: BRIEF.jm },
       { type: 'chest', x: 13.5, y: 3, w: 2, title: 'Posts & reels archive', text: '19 pieces of work: Instagram posts, carousels, reels and a YouTube film. Instagram may ask you to sign in to view them.', links: JM_POSTS },
-      { type: 'totem', icon: 'ig', x: 3, y: 7.5, title: 'Instagram', text: 'JM Financial Services on Instagram.', links: [{ label: '@jmfinancialserviceslimited', url: 'https://www.instagram.com/jmfinancialserviceslimited/', note: 'Instagram' }] },
-      { type: 'totem', icon: 'yt', x: 6.5, y: 7.5, title: 'YouTube', text: 'JM Financial Services on YouTube.', links: [{ label: '@jmfinancialservicesltd', url: 'https://www.youtube.com/@jmfinancialservicesltd', note: 'YouTube' }] },
-      { type: 'totem', icon: 'li', x: 10, y: 7.5, title: 'LinkedIn', text: 'JM Financial Services on LinkedIn.', links: [{ label: 'JM Financial Services Ltd', url: 'https://www.linkedin.com/company/jm-financial-services-ltd/', note: 'LinkedIn' }] },
-      { type: 'totem', icon: 'fb', x: 13.5, y: 7.5, title: 'Facebook', text: 'JM Financial Services on Facebook.', links: [{ label: 'JMFinancialServicesLimited', url: 'https://www.facebook.com/JMFinancialServicesLimited', note: 'Facebook' }] },
-      { type: 'totem', icon: 'x', x: 17, y: 7.5, title: 'X (Twitter)', text: 'JM Financial Services on X.', links: [{ label: '@JMFSLtd', url: 'https://x.com/JMFSLtd', note: 'X' }] },
-      { type: 'coins', x: 17, y: 2 }, { type: 'coins', x: 1, y: 9 }
+      { type: 'totem', icon: 'ig', x: 2.5, y: 7.5, title: 'Instagram', text: 'JM Financial Services on Instagram.', links: [{ label: '@jmfinancialservicesltd', url: 'https://www.instagram.com/jmfinancialservicesltd/', note: 'Instagram' }] },
+      { type: 'totem', icon: 'yt', x: 5, y: 7.5, title: 'YouTube', text: 'JM Financial Services on YouTube.', links: [{ label: '@jmfinancialservicesltd', url: 'https://www.youtube.com/@jmfinancialservicesltd', note: 'YouTube' }] },
+      { type: 'totem', icon: 'li', x: 7.5, y: 7.5, title: 'LinkedIn', text: 'JM Financial Services on LinkedIn.', links: [{ label: 'JM Financial Services Ltd', url: 'https://www.linkedin.com/company/jm-financial-services-ltd/', note: 'LinkedIn' }] },
+      { type: 'totem', icon: 'fb', x: 12.5, y: 7.5, title: 'Facebook', text: 'JM Financial Services on Facebook.', links: [{ label: 'JMFinancialServicesLimited', url: 'https://www.facebook.com/JMFinancialServicesLimited', note: 'Facebook' }] },
+      { type: 'totem', icon: 'x', x: 15, y: 7.5, title: 'X (Twitter)', text: 'JM Financial Services on X.', links: [{ label: '@JMFSLtd', url: 'https://x.com/JMFSLtd', note: 'X' }] },
+      { type: 'coins', x: 17, y: 2 }, { type: 'coins', x: 1, y: 9 }, { type: 'coins', x: 17.5, y: 8 }
     ] },
-  r3: { n: 3, name: 'Vitrina', sub: 'LinkedIn for film and TV', plaque: 'VITRINA', gx: 2, gy: 0, doors: { s: 'r2', w: 'r4' },
+  r3: { n: 3, name: 'Vitrina', sub: 'LinkedIn for film and TV', plaque: 'VITRINA', gx: 1, gy: 0, doors: { s: 'r1' },
     theme: { floor: ['#2a1416', '#30181b'], wall: '#712c33', dark: '#3a1317', accent: '#ff5a5f' },
     objects: [
       { type: 'lectern', x: 4, y: 2, title: 'The brief', text: BRIEF.vit },
@@ -483,7 +520,7 @@ const ROOMS = {
       { type: 'easel', art: 'li', x: 16, y: 6, title: 'Opportunity Posts', text: 'A series spotlighting opportunities on the Vitrina Business Network.', links: [{ label: 'Opportunity Posts', url: VIT.opp, note: 'LinkedIn' }] },
       { type: 'reel', x: 12, y: 1 }, { type: 'reel', x: 17, y: 1 }
     ] },
-  r4: { n: 4, name: 'Sachin Parikh', sub: 'Thought leadership', plaque: 'SACHIN PARIKH', gx: 1, gy: 0, doors: { s: 'r1', e: 'r3', w: 'r5' },
+  r4: { n: 4, name: 'Sachin Parikh', sub: 'Thought leadership', plaque: 'SACHIN PARIKH', gx: 2, gy: 0, doors: { s: 'r1' },
     theme: { floor: ['#1c2a21', '#203027'], wall: '#41704f', dark: '#1d3726', accent: '#a8e6a1' },
     objects: [
       { type: 'lectern', x: 4.5, y: 2, title: 'The brief', text: BRIEF.sp },
@@ -497,14 +534,14 @@ const ROOMS = {
       { type: 'easel', art: 'ig', x: 16.5, y: 7, title: 'Instagram reel', links: [{ label: 'Instagram reel', url: 'https://www.instagram.com/reel/C0wUjwysYlK/?stkn=cHFtbGZ3dGNrN2lu', note: 'Instagram' }] },
       { type: 'plant', x: 1, y: 1 }, { type: 'plant', x: 18, y: 9 }, { type: 'plant', x: 1, y: 9 }
     ] },
-  r5: { n: 5, name: 'Launches', sub: 'Product launches', plaque: 'LAUNCHES', gx: 0, gy: 0, doors: { e: 'r4', s: 'r6' },
+  r5: { n: 5, name: 'Launches', sub: 'Product launches', plaque: 'LAUNCHES', gx: 2, gy: 1, doors: { w: 'r1' },
     theme: { floor: ['#131726', '#171c2d'], wall: '#35435f', dark: '#161c2f', accent: '#6ff3ff' },
     objects: [
       { type: 'pedestal', item: 'phone', x: 4, y: 4, title: 'Samsung Galaxy S25 series', text: 'Launch page for the Samsung Galaxy S25 series.', links: [{ label: 'Galaxy S25 Ultra launch page', url: 'https://www.samsung.com/my/smartphones/galaxy-s25-ultra/?srsltid=AfmBOooG1080ACzgExU_R0FYRlKVEXdqS7v01gSR_98K9uZ2BcdhTJF3', note: 'Samsung' }] },
       { type: 'pedestal', item: 'app', x: 9.5, y: 3, title: 'BlinkTrade Pro', text: 'Launch campaign for JM Financial’s new trading app, BlinkTrade Pro.', links: [{ label: 'BlinkTrade Pro launch', url: 'https://www.instagram.com/p/CyPzGG2qDk_/?stkn=MThnMHJicXdwemQ5bQ==', note: 'Instagram' }] },
       { type: 'pedestal', item: 'shoe', x: 15, y: 4, title: 'Foot Locker: Since Day One', text: 'The "Since Day One" collection launch for Foot Locker.', links: [{ label: 'Since Day One collection', url: 'https://web.archive.org/web/20240915024225/https://www.footlocker.id/main-since-day-one', note: 'Archived page' }] }
     ] },
-  r6: { n: 6, name: 'Content Writing', sub: 'Web & blog copy', plaque: 'CONTENT', gx: 0, gy: 1, doors: { e: 'r1', n: 'r5', s: 'r7' },
+  r6: { n: 6, name: 'Content Writing', sub: 'Web & blog copy', plaque: 'CONTENT', gx: 0, gy: 1, doors: { e: 'r1' },
     theme: { floor: ['#2b2017', '#30241a'], wall: '#6d4c30', dark: '#3a2716', accent: '#ffcf8a' },
     rug: [7, 5, 6, 4],
     objects: [
@@ -515,15 +552,30 @@ const ROOMS = {
       { type: 'desk', x: 15, y: 7, w: 2 },
       { type: 'plant', x: 1, y: 9 }
     ] },
-  r7: { n: 7, name: 'Advertising', sub: 'Paid campaigns', plaque: 'ADVERTISING', gx: 0, gy: 2, doors: { n: 'r6' },
+  r7: { n: 7, name: 'Advertising', sub: 'Paid campaigns', plaque: 'ADVERTISING', gx: 0, gy: 2, doors: { n: 'r1' },
     theme: { floor: ['#23122a', '#28152f'], wall: '#6b2b7c', dark: '#341040', accent: '#ff4fd8' },
     objects: [
       { type: 'billboard', x: 2.5, y: 3, w: 3, h: 2, brand: 'MCCAIN', bg: '#c8102e', fg: '#ffd200', title: 'McCain', text: 'Ads for McCain, live in the Meta Ad Library.', links: [{ label: 'McCain ads', url: 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&is_targeted_country=false&media_type=all&search_type=page&sort_data%5Bmode%5D=total_impressions&sort_data%5Bdirection%5D=desc&view_all_page_id=272910416146030', note: 'Ad Library' }] },
       { type: 'billboard', x: 14.5, y: 3, w: 3, h: 2, brand: 'KOTAK 811', bg: '#ed1c24', fg: '#ffffff', title: 'Kotak811', text: 'Ads for Kotak811, live in the Meta Ad Library.', links: [{ label: 'Kotak811 ads', url: 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&is_targeted_country=false&media_type=all&search_type=page&sort_data%5Bdirection%5D=desc&sort_data%5Bmode%5D=total_impressions&view_all_page_id=110082531452800', note: 'Ad Library' }] },
-      { type: 'arcade', action: 'end', x: 9, y: 6.5, w: 2, title: 'The End?', text: "You’ve reached the last room. Thanks for playing.\nEvery brief is a new episode. Let’s make the next one worth remembering.", links: [{ label: 'See all work in one list', action: 'index' }, { label: 'Play as another creative', action: 'select' }, { label: 'Watch the opening crawl again', action: 'replay' }] }
+      { type: 'arcade', action: 'end', x: 9, y: 6.5, w: 2, title: 'The End?', text: "Thanks for playing.\nEvery brief is a new episode. Let’s make the next one worth remembering.", links: [{ label: 'See all work in one list', action: 'index' }, { label: 'Play as another creative', action: 'select' }, { label: 'Watch the opening crawl again', action: 'replay' }] }
+    ] },
+  r8: { n: 8, name: 'Pitches', sub: 'Pitches and strategy', plaque: 'PITCHES', gx: 2, gy: 2, doors: { n: 'r1' },
+    theme: { floor: ['#132629', '#162c30'], wall: '#2f6b6b', dark: '#123236', accent: '#ffb35c' },
+    rug: [7, 3, 6, 4],
+    objects: [
+      { type: 'deck', x: 8.5, y: 4.5, w: 3, brand: 'BPCL', bg: '#1d4f91', fg: '#ffd200', title: 'BPCL', text: 'Three pieces of pitch work for BPCL.', links: [
+        { label: 'Activation strategy for app downloads', url: 'https://drive.google.com/file/d/1dI9_l90cFnEF50r0HZQn0Yya-ntYqX88/view?usp=drive_link', note: 'Google Drive' },
+        { label: 'Martech and performance strategy', url: 'https://drive.google.com/file/d/1Q57kORtgjlWX8xuxCHyYES-9sgrDiXtA/view?usp=sharing', note: 'Google Drive' },
+        { label: 'Initial pitch and social media', url: 'https://drive.google.com/file/d/1AgL_aJlkJTw2iiD3e0KwOsdP-pCEHN30/view?usp=sharing', note: 'Google Drive' }] },
+      { type: 'deck', x: 2.5, y: 2.5, w: 2, brand: 'ORGANO', bg: '#3a7d2c', fg: '#f4f1de', title: 'Organo', text: 'A pitch for Organo.', links: [{ label: 'Organo', url: 'https://drive.google.com/file/d/1GgfB_euaMx8VBlaoZNOKKfrd1odTbtW3/view?usp=sharing', note: 'Google Drive' }] },
+      { type: 'deck', x: 15.5, y: 2.5, w: 2, brand: 'PUMA', bg: '#111114', fg: '#ffffff', title: 'Puma', text: 'A pitch for Puma.', links: [{ label: 'Puma', url: 'https://drive.google.com/file/d/1ruh4J-NP_IzfB8b9DBPSNMAbHqEGct_U/view?usp=drive_link', note: 'Google Drive' }] },
+      { type: 'deck', x: 1.75, y: 7, w: 3, brand: 'MOM STORE', bg: '#e2557f', fg: '#ffffff', title: 'The Mom Store', text: 'A pitch for The Mom Store.', links: [{ label: 'The Mom Store', url: 'https://drive.google.com/file/d/1Re6S54V5F-0-gaD0MUY3PYuN_blgMKtd/view?usp=drive_link', note: 'Google Drive' }] },
+      { type: 'deck', x: 15.5, y: 7, w: 2, brand: 'YOGABAR', bg: '#f2c12e', fg: '#2a1c06', title: 'Yogabar', text: 'A pitch for Yogabar.', links: [{ label: 'Yogabar', url: 'https://drive.google.com/file/d/15JTZpVr2eb7B3s0NGDXHULSbxUiyECMQ/view?usp=drive_link', note: 'Google Drive' }] },
+      { type: 'plant', x: 18, y: 9 }, { type: 'plant', x: 1, y: 1 }, { type: 'plant', x: 18, y: 1 }
     ] }
 };
-const ROOM_ORDER = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7'];
+const ROOM_ORDER = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'];
+const NROOMS = ROOM_ORDER.length;
 
 const HEROES = [
   { id: 'gamer', short: 'Gamer', name: 'THE GAMER', up: 'Coordination', dn: 'Stamina', flav: 'Treats every brief like a boss fight. Needs a snack break after the final round.' },
@@ -580,7 +632,10 @@ const Snd = {
   door() { this.noise(.35, 300, 1200, .06); },
   discover() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .12, 'square', .06, 0, i * .09)); },
   step() { this.tone(110 + Math.random() * 30, .03, 'triangle', .04); },
-  wipe() { this.noise(1.1, 200, 5000, .1); }
+  wipe() { this.noise(1.1, 200, 5000, .1); },
+  hit() { this.noise(.25, 120, 420, .14); this.tone(130, .22, 'square', .07, -70); },
+  swipe() { this.noise(.16, 1800, 6000, .08); this.tone(900, .07, 'square', .04, 500); },
+  banish() { [784, 1047, 1319].forEach((f, i) => this.tone(f, .07, 'square', .05, 0, .05 + i * .05)); }
 };
 function setSound(on) {
   Snd.on = on; if (!on) Snd.padStop();
@@ -811,16 +866,21 @@ requestAnimationFrame(drawSelect);
    ========================================================= */
 const W = 320, H = 176, TS = 16, COLS = 20, ROWS = 11;
 const cv = $('#cv'), ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
-const G = { room: null, p: { x: 160, y: 140, dir: 'u', fx: 1, moving: false }, t: 0, keys: {}, trans: null, dlg: null, visited: new Set(), parts: [], running: false, near: null, stepT: 0, welcomed: false };
+const G = { foes: [], foeT: 14, floats: [], shake: 0, flash: 0, swing: 0, foeTold: false, room: null, p: { x: 160, y: 140, dir: 'u', fx: 1, moving: false }, t: 0, keys: {}, trans: null, dlg: null, visited: new Set(), parts: [], running: false, near: null, stepT: 0, welcomed: false };
 
 function buildRooms() {
   for (const id of ROOM_ORDER) {
     const r = ROOMS[id]; r.id = id;
     r.grid = Array.from({ length: ROWS }, (_, y) => Array.from({ length: COLS }, (_, x) => (x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1) ? 1 : 0));
-    if (r.doors.n) { r.grid[0][9] = 0; r.grid[0][10] = 0; }
-    if (r.doors.s) { r.grid[ROWS - 1][9] = 0; r.grid[ROWS - 1][10] = 0; }
-    if (r.doors.w) for (let y = 4; y <= 6; y++) r.grid[y][0] = 0;
-    if (r.doors.e) for (let y = 4; y <= 6; y++) r.grid[y][COLS - 1] = 0;
+    /* doors: n/s openings are 2 tiles wide starting at column c, w/e openings are rows 4-6 */
+    r.dl = (r.doorList || Object.entries(r.doors).map(([s, to]) => ({ s, to }))).map(d => {
+      const v = d.s === 'n' || d.s === 's', c = d.c ?? (v ? 9 : 4);
+      const g = { ...d, c, x0: v ? c * TS : d.s === 'w' ? 0 : W - TS, x1: v ? (c + 2) * TS : d.s === 'w' ? TS : W, y0: v ? (d.s === 'n' ? 0 : H - TS) : c * TS, y1: v ? (d.s === 'n' ? TS : H) : (c + 3) * TS };
+      g.cx = (g.x0 + g.x1) / 2; g.cy = (g.y0 + g.y1) / 2;
+      for (let k = 0; k < (v ? 2 : 3); k++) { if (d.s === 'n') r.grid[0][c + k] = 0; if (d.s === 's') r.grid[ROWS - 1][c + k] = 0; if (d.s === 'w') r.grid[c + k][0] = 0; if (d.s === 'e') r.grid[c + k][COLS - 1] = 0; }
+      return g;
+    });
+    r.torchX = (r.torches || [122, 194]).filter(tx => !r.dl.some(d => d.s === 'n' && tx + 4 > d.x0 - 2 && tx < d.x1 + 2));
     r.objects.forEach(o => {
       o.w = o.w || 1; o.h = o.h || 1; o.px = o.x * TS; o.py = o.y * TS; o.pw = o.w * TS; o.ph = o.h * TS;
       o.interactive = !!(o.text || o.links) && !o.deco; o.solid = !['rug'].includes(o.type);
@@ -851,11 +911,18 @@ function renderBg(r) {
   }
   c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(TS, TS, W - 2 * TS, 4);
   const arch = (x, y, w, h, vert) => { const g = vert ? c.createLinearGradient(0, y, 0, y + h) : c.createLinearGradient(x, 0, x + w, 0); return g; };
-  if (r.doors.n) { const g = arch(144, 0, 32, 16, true); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); c.fillStyle = g; c.fillRect(144, 0, 32, 16); R(c, 142, 0, 2, 16, th.accent + '88'); R(c, 176, 0, 2, 16, th.accent + '88'); }
-  if (r.doors.s) { const g = arch(144, 160, 32, 16, true); g.addColorStop(0, '#0000'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(144, 160, 32, 16); }
-  if (r.doors.w) { const g = arch(0, 64, 16, 48, false); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); c.fillStyle = g; c.fillRect(0, 64, 16, 48); }
-  if (r.doors.e) { const g = arch(304, 64, 16, 48, false); g.addColorStop(0, '#0000'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(304, 64, 16, 48); }
-  const pw = textW(r.plaque) + 8; R(c, 20, 3, pw, 10, '#0000004d'); R(c, 19, 2, pw, 10, th.dark); R(c, 20, 3, pw - 2, 8, '#00000055'); ptext(c, r.plaque, 23, 5, th.accent);
+  for (const d of r.dl) {
+    const w = d.x1 - d.x0, h = d.y1 - d.y0, g = arch(d.x0, d.y0, w, h, d.s === 'n' || d.s === 's');
+    g.addColorStop(0, d.s === 'n' || d.s === 'w' ? '#000' : '#0000'); g.addColorStop(1, d.s === 'n' || d.s === 'w' ? '#0000' : '#000'); c.fillStyle = g; c.fillRect(d.x0, d.y0, w, h);
+    if (d.s === 'n') { R(c, d.x0 - 2, 0, 2, 16, th.accent + '88'); R(c, d.x1, 0, 2, 16, th.accent + '88'); }
+  }
+  /* hub: the name of each room is painted on the floor in front of its corridor */
+  if (r.labels) for (const d of r.dl) {
+    const to = ROOMS[d.to], txt = to.plaque, tw = textW(txt), a = to.theme.accent;
+    const x = d.s === 'w' ? 18 : d.s === 'e' ? W - 18 - tw - 4 : Math.round(d.cx - tw / 2 - 2), y = d.s === 'n' ? 25 : d.s === 's' ? H - 36 : 52;
+    R(c, x, y, tw + 4, 9, '#00000088'); R(c, x, y + 8, tw + 4, 1, a + '99'); ptext(c, txt, x + 2, y + 2, a);
+  }
+  const pw = textW(r.plaque) + 8, plx = r.plaqueX ?? 19; R(c, plx + 1, 3, pw, 10, '#0000004d'); R(c, plx, 2, pw, 10, th.dark); R(c, plx + 1, 3, pw - 2, 8, '#00000055'); ptext(c, r.plaque, plx + 4, 5, th.accent);
   return b;
 }
 
@@ -917,6 +984,14 @@ const OBJ = {
     R(c, x + 8, y - 11, 16, 11, '#05050a'); const f = Math.floor(t * 3) % 2; R(c, x + 9, y - 10, 14, 9, f ? '#0a2a3a' : '#0d3448'); ptext(c, 'GG', x + 12, y - 8, '#6ff3ff');
     R(c, x + 6, y + 1, 20, 4, '#3d2a7c'); R(c, x + 10, y + 2, 2, 2, '#ff3b5c'); R(c, x + 18, y + 2, 2, 2, '#ffe066'); R(c, x + 21, y + 2, 2, 2, '#46b4ff');
   },
+  deck(c, o, t) {
+    const x = o.px, y = o.py, w = o.pw;
+    R(c, x + 3, y + 6, 2, 10, '#4a4a56'); R(c, x + w - 5, y + 6, 2, 10, '#4a4a56'); R(c, x + w / 2 - 1, y + 6, 2, 9, '#3a3a44');
+    R(c, x, y - 10, w, 18, '#22222b'); R(c, x + 1, y - 9, w - 2, 16, o.bg);
+    ptext(c, o.brand, Math.round(x + w / 2 - textW(o.brand) / 2), y - 6, o.fg);
+    R(c, x + 4, y + 1, w - 8, 1, o.fg + '99'); R(c, x + 4, y + 3, Math.round((w - 8) * .6), 1, o.fg + '66');
+    if (Math.floor(t * 2 + o.x) % 6 === 0) R(c, x + w - 4, y - 8, 1, 1, '#ffffff');
+  },
   plant(c, o, t) { const x = o.px, y = o.py; R(c, x + 4, y + 9, 8, 6, '#a0522d'); R(c, x + 4, y + 9, 8, 1, '#c26a3c'); R(c, x + 7, y + 2, 2, 7, '#2f7d32'); R(c, x + 3, y + 4, 4, 3, '#43a047'); R(c, x + 9, y + 2, 4, 3, '#43a047'); R(c, x + 5, y, 3, 3, '#66bb6a'); R(c, x + 10, y + 6, 3, 2, '#66bb6a'); },
   coins(c, o, t) { const x = o.px, y = o.py; for (let i = 0; i < 4; i++) { R(c, x + 3, y + 12 - i * 2, 6, 2, i % 2 ? '#e0b04a' : '#ffd75e'); } for (let i = 0; i < 2; i++) R(c, x + 9, y + 12 - i * 2, 5, 2, i % 2 ? '#e0b04a' : '#ffd75e'); if (Math.floor(t * 2 + o.x) % 4 === 0) R(c, x + 5, y + 5, 1, 1, '#fff'); },
   reel(c, o, t) { const x = o.px, y = o.py; R(c, x + 3, y + 3, 10, 10, '#777784'); R(c, x + 4, y + 2, 8, 12, '#777784'); R(c, x + 2, y + 4, 12, 8, '#777784'); R(c, x + 7, y + 7, 2, 2, '#222'); R(c, x + 5, y + 4, 2, 2, '#2a1416'); R(c, x + 9, y + 4, 2, 2, '#2a1416'); R(c, x + 5, y + 10, 2, 2, '#2a1416'); R(c, x + 9, y + 10, 2, 2, '#2a1416'); },
@@ -928,6 +1003,67 @@ function icon(c, k, x, y) {
   if (k === 'li') { R(c, x, y, 10, 10, '#0a66c2'); R(c, x + 2, y + 2, 1, 1, '#fff'); R(c, x + 2, y + 4, 1, 4, '#fff'); R(c, x + 4, y + 4, 1, 4, '#fff'); R(c, x + 5, y + 4, 2, 1, '#fff'); R(c, x + 7, y + 5, 1, 3, '#fff'); }
   if (k === 'fb') { R(c, x, y, 10, 10, '#1877f2'); R(c, x + 5, y + 3, 1, 7, '#fff'); R(c, x + 6, y + 2, 2, 1, '#fff'); R(c, x + 4, y + 5, 3, 1, '#fff'); }
   if (k === 'x') { R(c, x, y, 10, 10, '#0b0b0b'); R(c, x, y, 10, 1, '#333'); line(c, x + 2, y + 2, x + 7, y + 7, '#fff'); line(c, x + 7, y + 2, x + 2, y + 7, '#fff'); }
+}
+
+/* ---- the enemies of writers: they chase you, never hurt you, and one swipe sends them away ---- */
+const FOES = [{ k: 'clock', label: 'DEADLINE', speed: 34 }, { k: 'block', label: "WRITER'S BLOCK", speed: 24 }, { k: 'box', label: 'RESTRICTIONS', speed: 28 }];
+function drawFoe(c, e, t) {
+  const x = Math.round(e.x), y = Math.round(e.y + Math.sin(t * 6 + e.seed)), k = e.k;
+  c.globalAlpha = e.a; R(c, x - 5, Math.round(e.y), 10, 2, '#00000066');
+  if (k === 'clock') {
+    R(c, x - 6, y - 17, 3, 2, '#d7d7e3'); R(c, x + 3, y - 17, 3, 2, '#d7d7e3'); R(c, x - 5, y - 15, 10, 11, '#e04848'); R(c, x - 6, y - 14, 12, 9, '#e04848');
+    R(c, x - 4, y - 14, 8, 9, '#fff6e6'); R(c, x - 5, y - 13, 10, 7, '#fff6e6'); R(c, x, y - 12, 1, 4, '#22202a'); R(c, x, y - 9, 3, 1, '#22202a');
+    R(c, x - 3, y - 13, 2, 1, '#7a1f1f'); R(c, x + 2, y - 13, 2, 1, '#7a1f1f'); R(c, x - 4, y - 4, 2, 3, '#7a1f1f'); R(c, x + 2, y - 4, 2, 3, '#7a1f1f');
+  } else if (k === 'block') {
+    R(c, x - 7, y - 15, 11, 11, '#5d6b88'); R(c, x - 6, y - 14, 9, 9, '#8fa0c0'); R(c, x - 5, y - 4, 7, 2, '#5d6b88'); R(c, x - 3, y - 2, 3, 1, '#5d6b88');
+    R(c, x - 2, y - 13, 2, 7, '#e9eef8'); R(c, x - 5, y - 11, 8, 2, '#e9eef8');
+    line(c, x + 3, y - 18, x + 7, y - 6, '#2b2b33'); line(c, x + 4, y - 18, x + 8, y - 6, '#3d3d4a'); R(c, x + 7, y - 6, 2, 2, '#ffd84a');
+  } else {
+    R(c, x - 8, y - 15, 6, 2, '#9a6630'); R(c, x + 2, y - 15, 6, 2, '#9a6630'); R(c, x - 7, y - 13, 14, 12, '#b07a3c'); R(c, x - 7, y - 13, 14, 2, '#c99257');
+    R(c, x - 1, y - 13, 2, 12, '#d8b27a'); line(c, x - 6, y - 11, x + 6, y - 3, '#e03b3b'); line(c, x + 6, y - 11, x - 6, y - 3, '#e03b3b');
+  }
+  const w = textW(e.label); R(c, x - w / 2 - 2, y - 28, w + 4, 9, '#000000b0'); ptext(c, e.label, Math.round(x - w / 2), y - 26, '#ff7b88');
+  c.globalAlpha = 1;
+}
+function spawnFoe(r) {
+  for (let i = 0; i < 30; i++) {
+    const x = 24 + Math.random() * (W - 48), y = 34 + Math.random() * (H - 64);
+    if (hits(r, x, y) || Math.hypot(x - G.p.x, y - G.p.y) < 110) continue;
+    const f = FOES[Math.floor(Math.random() * FOES.length)];
+    G.foes.push({ ...f, x, y, a: 0, age: 0, seed: Math.random() * 9 });
+    say(`${f.label === 'DEADLINE' ? 'A deadline' : f.label === 'RESTRICTIONS' ? 'Some restrictions' : "Writer's block"} is coming for you. Press ${isTouch ? 'A' : 'E'} to swipe it away.`);
+    if (!G.foeTold) { G.foeTold = true; toast(`The enemies of writers! Press ${isTouch ? 'A' : 'E'} to swipe them away.`); }
+    return;
+  }
+}
+function poof(x, y, cols) { for (let i = 0; i < (reduced ? 0 : 16); i++) G.parts.push({ x, y: y - 8, vx: (Math.random() - .5) * 90, vy: -20 - Math.random() * 50, g: 90, life: .5 + Math.random() * .4, c: cols[i % cols.length], s: 1 }); }
+function foeNear(range = 30) { return G.foes.some(e => e.a >= .6 && Math.hypot(e.x - G.p.x, e.y - G.p.y) < range); }
+function swipe() {
+  if (!foeNear()) return false;
+  G.swing = .22; Snd.swipe();
+  G.foes = G.foes.filter(e => {
+    if (Math.hypot(e.x - G.p.x, e.y - G.p.y) >= 34) return true;
+    poof(e.x, e.y, ['#ffffff', '#ffd84a', '#55d8f0']); G.floats.push({ x: e.x, y: e.y - 30, s: 'BANISHED!', life: 1, c: '#ffd84a' }); return false;
+  });
+  Snd.banish(); say('Banished!'); return true;
+}
+function updateFoes(dt) {
+  const p = G.p, r = G.room;
+  if (!$('#index').classList.contains('hidden')) return;
+  G.foeT -= dt;
+  if (G.foeT <= 0) { G.foeT = 9 + Math.random() * 8; if (G.foes.length < 2) spawnFoe(r); }
+  for (const e of G.foes) {
+    e.age += dt; e.a = Math.min(1, e.a + dt * 1.6);
+    const dx = p.x - e.x, dy = p.y - e.y, d = Math.hypot(dx, dy) || 1, sp = e.speed * dt * (e.a < 1 ? .3 : 1);
+    e.x = Math.max(20, Math.min(W - 20, e.x + dx / d * sp + Math.sin(G.t * 3 + e.seed) * 8 * dt));
+    e.y = Math.max(26, Math.min(H - 18, e.y + dy / d * sp));
+    if (e.a >= 1 && d < 10) {
+      e.gone = true; G.flash = 1; G.shake = reduced ? 0 : .35; Snd.hit(); poof(p.x, p.y, ['#ff3b5c', '#ff7b88', '#ffffff']);
+      G.floats.push({ x: p.x, y: p.y - 30, s: 'OOF!', life: .9, c: '#ff7b88' }); say(`${e.label.toLowerCase()} caught you. No harm done.`);
+    }
+    if (e.age > 22) { e.gone = true; poof(e.x, e.y, ['#8a86a0']); }
+  }
+  G.foes = G.foes.filter(e => !e.gone);
 }
 
 /* ---- room helpers ---- */
@@ -942,17 +1078,17 @@ function hits(r, x, y) { for (const [dx, dy] of [[-4, -4], [4, -4], [-4, 0], [4,
 function rectDist(o, x, y) { const dx = Math.max(o.bx - x, 0, x - (o.bx + o.bw)), dy = Math.max(o.by - 6 - y, 0, y - (o.by + o.bh)); return Math.hypot(dx, dy); }
 
 function enterRoom(id, fromDir) {
-  const r = ROOMS[id]; G.room = r;
+  const r = ROOMS[id]; G.room = r; G.foes = []; G.floats = []; G.foeT = Math.max(G.foeT, 5);
   const first = !G.visited.has(id); G.visited.add(id);
-  $('#room-label').innerHTML = `<span class="rn">Room ${r.n} of 7<span class="found">, ${G.visited.size} found</span></span><span class="rt">${esc(r.name.toUpperCase())}</span>`;
-  const bn = $('#banner'); bn.querySelector('.n').textContent = `Room ${r.n} of 7: ${r.sub}`; bn.querySelector('.t').textContent = r.name.toUpperCase();
+  $('#room-label').innerHTML = `<span class="rn">Room ${r.n} of ${NROOMS}<span class="found">, ${G.visited.size} found</span></span><span class="rt">${esc(r.name.toUpperCase())}</span>`;
+  const bn = $('#banner'); bn.querySelector('.n').textContent = `Room ${r.n} of ${NROOMS}: ${r.sub}`; bn.querySelector('.t').textContent = r.name.toUpperCase();
   bn.classList.add('on'); clearTimeout(G.bannerT); G.bannerT = setTimeout(() => bn.classList.remove('on'), 2200);
   const things = r.objects.filter(o => o.interactive).map(o => o.title);
-  say(`${r.name}, room ${r.n} of 7. ${things.length} things to open: ${things.join(', ')}.`);
+  say(`${r.name}, room ${r.n} of ${NROOMS}. ${things.length} things to open: ${things.join(', ')}.`);
   if (first && G.visited.size > 1) {
     Snd.discover();
-    if (G.visited.size === 7) { toast('All 7 rooms found. You have seen it all!'); celebrate(); }
-    else toast(`New room found: ${G.visited.size} of 7`);
+    if (G.visited.size === NROOMS) { toast(`All ${NROOMS} rooms found. You have seen it all!`); celebrate(); }
+    else toast(`New room found: ${G.visited.size} of ${NROOMS}`);
   }
   drawMinimap();
 }
@@ -966,9 +1102,9 @@ function toast(s) { const el = $('#toast'); el.textContent = s; el.classList.add
 
 function drawMinimap() {
   const m = $('#minimap').getContext('2d'); m.clearRect(0, 0, 33, 22);
-  $('#minimap').setAttribute('aria-label', `Map: ${G.visited.size} of 7 rooms found`);
+  $('#minimap').setAttribute('aria-label', `Map: ${G.visited.size} of ${NROOMS} rooms found`);
   for (const id of ROOM_ORDER) {
-    const r = ROOMS[id], x = r.gx * 11, y = r.gy * 7, vis = G.visited.has(id), adj = Object.values(r.doors).some(d => G.visited.has(d));
+    const r = ROOMS[id], x = r.gx * 11, y = r.gy * 7, vis = G.visited.has(id), adj = r.dl.some(d => G.visited.has(d.to));
     if (!vis && !adj) continue;
     m.fillStyle = id === G.room?.id ? '#ffd84a' : vis ? r.theme.accent : '#3a3150'; m.fillRect(x + 1, y + 1, 9, 5);
     if (!vis) { m.fillStyle = '#0d0b14'; m.fillRect(x + 2, y + 2, 7, 3); }
@@ -992,8 +1128,7 @@ function startGame() {
   G.visited = new Set(); G.parts = []; G.trans = null; closeDlg(true); enterRoom('r1');
   if (isTouch) { $('#pad').classList.remove('hidden'); $('#abtn').classList.remove('hidden'); }
   fit(); G.running = true;
-  if (isTouch && innerHeight > innerWidth) setTimeout(() => toast('Turn your phone sideways for a bigger view'), reduced ? 400 : 1400);
-  setTimeout(() => { if (!G.dlg) openDlg({ title: 'WELCOME TO MY PORTFOLIO', tag: 'Room 1', text: `Welcome, ${hero.short.toLowerCase()}.\nSeven rooms. One portfolio. ${isTouch ? 'Use the pad to walk and tap A' : 'Walk with the arrow keys and press E'} beside anything that sparkles to open the work. Glowing arrows mark doors to rooms you haven’t found yet.\n\nStart with the lectern: who am I?`, welcome: true }); }, reduced ? 300 : 1100);
+  setTimeout(() => { if (!G.dlg) openDlg({ title: 'WELCOME TO MY PORTFOLIO', tag: 'Room 1', text: `Welcome, ${hero.short.toLowerCase()}.\nEight rooms. One portfolio. ${isTouch ? 'Use the pad to walk and tap A' : 'Walk with the arrow keys and press E'} beside anything that sparkles to open the work. Glowing arrows mark doors to rooms you haven’t found yet.\n\nStart with the lectern: who am I?`, welcome: true }); }, reduced ? 300 : 1100);
 }
 
 /* portrait phones: a zoomed camera that follows the player shows about half the room at twice the size */
@@ -1121,7 +1256,7 @@ cv.addEventListener('mousemove', e => {
   if (!G.running || !G.room) return; const rc = cv.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * CAM.w + CAM.x, y = (e.clientY - rc.top) / rc.height * H;
   cv.style.cursor = G.room.objects.some(o => o.interactive && x >= o.px - 2 && x <= o.px + o.pw + 2 && y >= o.py - 16 && y <= o.py + o.ph + 2) ? 'pointer' : 'default';
 });
-function interact() { if (G.near) openObj(G.near); }
+function interact() { if (swipe()) return; if (G.near) openObj(G.near); }
 function openObj(o) { openDlg(o); }
 $('#btn-sound').addEventListener('click', e => { Snd.init(); setSound(!Snd.on); e.currentTarget.blur(); });
 $('#btn-index').addEventListener('click', openIndex);
@@ -1129,6 +1264,7 @@ $('#btn-index').addEventListener('click', openIndex);
 /* ---- update ---- */
 function update(dt) {
   const p = G.p;
+  G.shake = Math.max(0, G.shake - dt); G.flash = Math.max(0, G.flash - dt * 2.2); G.swing = Math.max(0, G.swing - dt);
   if (G.trans) {
     G.trans.t += dt / (reduced ? .12 : .5);
     if (G.trans.t >= 1) { G.trans = null; }
@@ -1147,21 +1283,26 @@ function update(dt) {
   }
   // exits
   let go = null;
-  if (p.y < 10 && r.doors.n) go = ['n', r.doors.n];
-  else if (p.y > 170 && r.doors.s) go = ['s', r.doors.s];
-  else if (p.x < 5 && r.doors.w) go = ['w', r.doors.w];
-  else if (p.x > 315 && r.doors.e) go = ['e', r.doors.e];
+  const side = p.y < 10 ? 'n' : p.y > 170 ? 's' : p.x < 5 ? 'w' : p.x > 315 ? 'e' : null;
+  if (side) {
+    const near = r.dl.filter(d => d.s === side).sort((a, b) => (side === 'n' || side === 's' ? Math.abs(a.cx - p.x) - Math.abs(b.cx - p.x) : Math.abs(a.cy - p.y) - Math.abs(b.cy - p.y)))[0];
+    if (near) go = near;
+  }
   if (go) {
-    const [d, id] = go; G.trans = { from: r, dir: d, t: 0, fromP: { x: p.x, y: p.y } };
-    if (d === 'n') p.y = 166; if (d === 's') p.y = 18; if (d === 'w') p.x = 310; if (d === 'e') p.x = 10;
-    G.parts = []; Snd.door(); enterRoom(id);
+    const d = go.s, to = ROOMS[go.to]; G.trans = { from: r, dir: d, t: 0, fromP: { x: p.x, y: p.y } };
+    const back = (to.dl || []).find(b => b.to === r.id) || { cx: p.x, cy: p.y };
+    if (d === 'n') { p.y = 166; p.x = back.cx; } if (d === 's') { p.y = 18; p.x = back.cx; } if (d === 'w') { p.x = 310; p.y = back.cy; } if (d === 'e') { p.x = 10; p.y = back.cy; }
+    G.parts = []; Snd.door(); enterRoom(go.to);
   }
   // nearest interactive
   G.near = null; let best = G.reach;
   for (const o of r.objects) if (o.interactive) { const dd = rectDist(o, p.x, p.y); if (dd < best) { best = dd; G.near = o; } }
   // sparkles
   if (Math.random() < dt * 6) { const list = r.objects.filter(o => o.interactive && !o.seen); const o = list[Math.floor(Math.random() * list.length)]; if (o) G.parts.push({ x: o.px + Math.random() * o.pw, y: o.py - 6 + Math.random() * 10, vx: 0, vy: -10, life: .9, c: r.theme.accent, s: 1, spark: true }); }
-  if (G.near !== G.lastNear) { G.lastNear = G.near; if (G.near) say(`${G.near.title}. Press ${isTouch ? 'A' : 'E'} to open.`); $('#abtn').classList.toggle('ready', !!G.near); }
+  if (G.near !== G.lastNear) { G.lastNear = G.near; if (G.near) say(`${G.near.title}. Press ${isTouch ? 'A' : 'E'} to open.`); }
+  updateFoes(dt);
+  const ready = !!G.near || foeNear(); if (ready !== G.lastReady) { G.lastReady = ready; $('#abtn').classList.toggle('ready', ready); }
+  G.floats.forEach(f => { f.y -= 14 * dt; f.life -= dt; }); G.floats = G.floats.filter(f => f.life > 0);
   G.parts.forEach(q => { q.x += q.vx * dt; q.y += q.vy * dt; if (q.g) q.vy += q.g * dt; q.life -= dt; }); G.parts = G.parts.filter(q => q.life > 0);
 }
 
@@ -1171,31 +1312,36 @@ function drawRoom(r, ox, oy, withPlayer) {
   ctx.drawImage(r.bg, 0, 0);
   const t = G.t, a = r.theme.accent;
   // torches
-  for (const tx of [122, 194]) {
-    if (r.doors.n && tx > 140 && tx < 180) continue;
+  for (const tx of r.torchX) {
     R(ctx, tx, 8, 4, 5, '#3a2a1a'); const fl = Math.floor(t * 10 + tx) % 3; R(ctx, tx + 1, 4 - (fl === 1 ? 1 : 0), 2, 4, '#ff9d2e'); R(ctx, tx + 1, 6, 2, 2, '#ffe066');
   }
   // glowing arrows at doors that lead to rooms not found yet
-  if (withPlayer) for (const [d, id] of Object.entries(r.doors)) {
-    if (G.visited.has(id)) continue;
-    const on = Math.floor(t * 2.5) % 2 === 0, c = on ? a : a + '66', bob = on ? 1 : 0;
-    if (d === 'n') { R(ctx, 159, 20 - bob, 2, 1, c); R(ctx, 158, 21 - bob, 4, 1, c); R(ctx, 157, 22 - bob, 6, 1, c); }
-    if (d === 's') { R(ctx, 157, 152 + bob, 6, 1, c); R(ctx, 158, 153 + bob, 4, 1, c); R(ctx, 159, 154 + bob, 2, 1, c); }
-    if (d === 'w') { R(ctx, 20 - bob, 87, 1, 2, c); R(ctx, 21 - bob, 86, 1, 4, c); R(ctx, 22 - bob, 85, 1, 6, c); }
-    if (d === 'e') { R(ctx, 297 + bob, 85, 1, 6, c); R(ctx, 298 + bob, 86, 1, 4, c); R(ctx, 299 + bob, 87, 1, 2, c); }
+  if (withPlayer) for (const dd of r.dl) {
+    if (G.visited.has(dd.to)) continue;
+    const d = dd.s, cx = Math.round(dd.cx), cy = Math.round(dd.cy), on = Math.floor(t * 2.5) % 2 === 0, c = on ? a : a + '66', bob = on ? 1 : 0;
+    if (d === 'n') { R(ctx, cx - 1, 18 - bob, 2, 1, c); R(ctx, cx - 2, 19 - bob, 4, 1, c); R(ctx, cx - 3, 20 - bob, 6, 1, c); }
+    if (d === 's') { R(ctx, cx - 3, 154 + bob, 6, 1, c); R(ctx, cx - 2, 155 + bob, 4, 1, c); R(ctx, cx - 1, 156 + bob, 2, 1, c); }
+    if (d === 'w') { R(ctx, 20 - bob, cy - 1, 1, 2, c); R(ctx, 21 - bob, cy - 2, 1, 4, c); R(ctx, 22 - bob, cy - 3, 1, 6, c); }
+    if (d === 'e') { R(ctx, 297 + bob, cy - 3, 1, 6, c); R(ctx, 298 + bob, cy - 2, 1, 4, c); R(ctx, 299 + bob, cy - 1, 1, 2, c); }
   }
   // drawables sorted
   const list = r.objects.map(o => ({ y: o.py + o.ph, o }));
-  if (withPlayer) list.push({ y: G.p.y, p: true });
+  if (withPlayer) { list.push({ y: G.p.y, p: true }); for (const e of G.foes) list.push({ y: e.y, f: e }); }
   list.sort((m, n) => m.y - n.y);
   for (const it of list) {
     if (it.p) drawHero(ctx, hero.id, G.p.x, G.p.y, { t, moving: G.p.moving, dir: G.p.dir, fx: G.p.fx });
+    else if (it.f) drawFoe(ctx, it.f, t);
     else {
       const o = it.o; OBJ[o.type] && OBJ[o.type](ctx, o, t);
       if (o.seen && o.interactive && o.type !== 'chest') { const x = Math.round(o.px + o.pw - 3), y = Math.round(o.py + o.ph - 7); R(ctx, x - 1, y - 1, 7, 6, '#06050c'); for (const [i, j] of [[0, 2], [1, 3], [2, 2], [3, 1], [4, 0]]) R(ctx, x + i, y + j, 1, 1, '#3ee08a'); }
     }
   }
+  if (withPlayer && G.swing > 0) {
+    const px = G.p.x, py = G.p.y - 8, k = 1 - G.swing / .22, dirA = { r: 0, l: Math.PI, u: -Math.PI / 2, d: Math.PI / 2 }[G.p.dir] ?? 0;
+    for (let i = 0; i < 9; i++) { const a = dirA - 1.1 + (i / 8) * 2.2 * Math.min(1, k * 1.6), rr = 13 + (i % 2); R(ctx, Math.round(px + Math.cos(a) * rr), Math.round(py + Math.sin(a) * rr), 2, 2, i > 5 ? '#ffffff' : '#ffffffaa'); }
+  }
   if (withPlayer) {
+    for (const f of G.floats) { const w = textW(f.s); ctx.globalAlpha = Math.min(1, f.life * 2); R(ctx, Math.round(f.x - w / 2 - 2), Math.round(f.y - 2), w + 4, 9, '#000000aa'); ptext(ctx, f.s, Math.round(f.x - w / 2), Math.round(f.y), f.c); ctx.globalAlpha = 1; }
     for (const q of G.parts) { ctx.globalAlpha = Math.min(1, q.life * 2); R(ctx, q.x, q.y, q.s, q.s, q.c); if (q.spark) { R(ctx, q.x - 1, q.y, 1, 1, q.c + '88'); R(ctx, q.x + 1, q.y, 1, 1, q.c + '88'); } } ctx.globalAlpha = 1;
     if (G.near && !G.dlg) {
       const o = G.near, x = Math.round(o.px + o.pw / 2), y = Math.round(o.py - (o.type === 'billboard' ? 16 : o.type === 'arcade' ? 26 : o.type === 'stat' || o.type === 'totem' || o.type === 'pedestal' ? 22 : 14)) + (Math.floor(t * 3) % 2);
@@ -1204,7 +1350,7 @@ function drawRoom(r, ox, oy, withPlayer) {
   }
   // lights
   ctx.globalCompositeOperation = 'lighter';
-  for (const tx of [124, 196]) { if (r.doors.n && tx > 140 && tx < 180) continue; const g = ctx.createRadialGradient(tx, 8, 1, tx, 8, 34 + Math.sin(t * 9 + tx) * 2); g.addColorStop(0, 'rgba(255,170,60,.28)'); g.addColorStop(1, 'rgba(255,170,60,0)'); ctx.fillStyle = g; ctx.fillRect(tx - 40, 0, 80, 46); }
+  for (const t0 of r.torchX) { const tx = t0 + 2; const g = ctx.createRadialGradient(tx, 8, 1, tx, 8, 34 + Math.sin(t * 9 + tx) * 2); g.addColorStop(0, 'rgba(255,170,60,.28)'); g.addColorStop(1, 'rgba(255,170,60,0)'); ctx.fillStyle = g; ctx.fillRect(tx - 40, 0, 80, 46); }
   for (const o of r.objects) if (o.type === 'pedestal' || o.type === 'stat') { const cx = o.px + o.pw / 2; const g = ctx.createLinearGradient(0, 0, 0, o.py + 16); g.addColorStop(0, 'rgba(255,255,255,.0)'); g.addColorStop(1, a + '30'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(cx - 4, 0); ctx.lineTo(cx + 4, 0); ctx.lineTo(cx + 14, o.py + 16); ctx.lineTo(cx - 14, o.py + 16); ctx.fill(); }
   ctx.globalCompositeOperation = 'source-over';
   ctx.restore();
@@ -1212,7 +1358,7 @@ function drawRoom(r, ox, oy, withPlayer) {
 function render() {
   ctx.fillStyle = '#06050c'; ctx.fillRect(0, 0, cv.width, H);
   if (CAM.w < W) { const t = camTarget(), d = t - CAM.x; CAM.x = G.trans || reduced || Math.abs(d) <= 1 ? t : CAM.x + (Math.round(d * .15) || Math.sign(d)); } else CAM.x = 0;
-  ctx.save(); ctx.translate(-CAM.x, 0);
+  ctx.save(); ctx.translate(-CAM.x + (G.shake > 0 ? Math.round(Math.random() * 4 - 2) : 0), G.shake > 0 ? Math.round(Math.random() * 4 - 2) : 0);
   if (G.trans) {
     const k = G.trans.t < .5 ? 2 * G.trans.t * G.trans.t : 1 - Math.pow(-2 * G.trans.t + 2, 2) / 2;
     const d = G.trans.dir, vx = d === 'e' ? -1 : d === 'w' ? 1 : 0, vy = d === 's' ? -1 : d === 'n' ? 1 : 0;
@@ -1222,6 +1368,7 @@ function render() {
   // vignette
   ctx.restore();
   const cw = cv.width, g = ctx.createRadialGradient(cw / 2, H / 2, 70, cw / 2, H / 2, 210); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, cw, H);
+  if (G.flash > 0) { ctx.fillStyle = `rgba(230,30,50,${(G.flash * .42).toFixed(3)})`; ctx.fillRect(0, 0, cw, H); }
 }
 let last = performance.now();
 function loop(now) {
@@ -1237,6 +1384,19 @@ requestAnimationFrame(loop);
 const EXT = '<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg>';
 const tgt = u => u.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"';
 function ixLink(l) { const ext = !l.url.startsWith('mailto:'); return `<a href="${esc(l.url)}"${tgt(l.url)}>${esc(l.label)}${ext ? EXT + '<span class="sr-only"> (opens in a new tab)</span>' : ''}</a>`; }
+/* list format thumbnails: small copies of each post's own preview image, kept in assets/thumbs */
+const THUMBS = [
+  [/instagram\.com\/(?:p|reel)\/([\w-]+)/, m => 'ig-' + m[1]], [/youtu\.be\/([\w-]+)/, m => 'yt-' + m[1]], [/drive\.google\.com\/file\/d\/([\w-]+)/, m => 'drive-' + m[1]],
+  [/lnkd\.in\/p\/dpGhQeyQ/, () => 'li-sp1'], [/lnkd\.in\/p\/daxaK7du/, () => 'li-sp2'], [/lnkd\.in\/p\/dGva4948/, () => 'li-sp3'],
+  [/content-newsletter/, () => 'li-vit-news'], [/whitepaper-snippet/, () => 'li-vit-white'], [/how-to-get-featured/, () => 'li-vit-feat'], [/opportunity-posts/, () => 'li-vit-opp'],
+  [/samsung\.com/, () => 'web-samsung'], [/pedigree\.com\.ph/, () => 'web-pedigree'], [/cesar\.com\.ph/, () => 'web-cesar'], [/palmjumeirahmall/, () => 'web-dham']
+];
+const thumbOf = u => { for (const [re, f] of THUMBS) { const m = u.match(re); if (m) return `assets/thumbs/${f(m)}.jpg`; } return ''; };
+function tileHTML(t) {
+  const left = /web-(pedigree|dham)/.test(t.thumb) ? ' left' : '';
+  const media = t.thumb ? `<img src="${t.thumb}" alt="" loading="lazy" decoding="async" width="320" height="320"${left ? ' class="left"' : ''}>` : `<span class="brand" aria-hidden="true">${esc(t.brand)}</span>`;
+  return `<li><a class="tile${t.thumb ? '' : ' txt'}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${media}<span class="cap">${esc(t.label)}<small>${esc(t.note)}</small></span><span class="sr-only"> (opens in a new tab)</span></a></li>`;
+}
 function buildIndex() {
   const c = contactLinks();
   $('#ix-contact').innerHTML = c.map(ixLink).join('');
@@ -1246,11 +1406,14 @@ function buildIndex() {
     const r = ROOMS[id];
     const brief = r.objects.find(o => o.type === 'lectern' && o.title === 'The brief');
     const groups = r.objects.filter(o => o.links && o.links.some(l => l.url));
-    let body = brief ? `<p><strong>The brief:</strong> ${esc(brief.text)}</p>` : '';
     const totems = groups.filter(o => o.type === 'totem'), rest = groups.filter(o => o.type !== 'totem');
-    if (rest.length) body += `<div class="ix-group">The work</div><div class="ix-links">${rest.flatMap(o => o.links.filter(l => l.url).map(l => ixLink(o.links.length > 1 ? l : { url: l.url, label: o.title }))).join('')}</div>`;
+    const tiles = rest.flatMap(o => o.links.filter(l => l.url).map(l => ({ url: l.url, label: o.links.length > 1 ? l.label : o.title, note: l.note || '', brand: o.brand || o.title, thumb: thumbOf(l.url) })));
+    const wide = tiles.filter(t => /\/(ig|li)-/.test(t.thumb)).length < tiles.length / 2;
+    const words = r.name.split(' '), av = /^[A-Z]{2,}$/.test(words[0]) ? words[0] : words.slice(0, 2).map(w => w[0]).join('');
+    let body = brief ? `<p class="ix-bio"><strong>The brief:</strong> ${esc(brief.text)}</p>` : '';
     if (totems.length) body += `<p class="ix-where">Where it ran: ${totems.map(o => `<a href="${esc(o.links[0].url)}" target="_blank" rel="noopener noreferrer">${esc(o.title)}<span class="sr-only"> (opens in a new tab)</span></a>`).join(', ')}</p>`;
-    return `<section class="ix-room" aria-labelledby="ix-${id}"><h2 id="ix-${id}"><small>Room ${r.n}: ${esc(r.sub)}</small>${esc(r.name)}</h2><div>${body}</div></section>`;
+    body += `<ul class="ix-grid${wide ? ' wide' : ''}">${tiles.map(tileHTML).join('')}</ul>`;
+    return `<section class="ix-room" aria-labelledby="ix-${id}"><header class="ix-prof"><span class="ix-av" aria-hidden="true">${esc(av)}</span><div><h2 id="ix-${id}">${esc(r.name)}</h2><p class="ix-meta">${esc(r.sub)} · ${tiles.length} ${tiles.length === 1 ? 'piece' : 'pieces'}</p></div></header>${body}</section>`;
   }).join('');
 }
 let ixReturn = null, ixPushed = false;
@@ -1291,5 +1454,11 @@ if ($('#index').classList.contains('hidden')) $('#start').focus({ preventScroll:
 if (location.search.includes('dev')) window.__dev = { G, enterRoom, ROOMS, openDlg, setHero: i => { hero = HEROES[i]; } };
 }
 </script>
+<div id="rotate" role="status">
+  <div class="ph" aria-hidden="true"></div>
+  <p>Turn your phone upright to play.</p>
+  <button type="button" id="rotate-list">See the work in list format</button>
+</div>
+<script>document.getElementById('rotate-list').addEventListener('click', () => document.getElementById('gate-index').click());</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Portfolio Episode XIII: The Rise of Creativity
 
-The playable portfolio of **Hamza Tinwala**: an opening text crawl, a character select, then a pixel dungeon with seven rooms of work. Walk up to anything that sparkles to open it.
+The playable portfolio of **Hamza Tinwala**: an opening text crawl, a character select, then a pixel dungeon with eight rooms of work. Walk up to anything that sparkles to open it.
 
 Short on time? Add `#work` to the URL for every piece of work in one plain list.
 
